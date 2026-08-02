@@ -48,3 +48,237 @@
   </main>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlowCheck – Finde passende Hautpflege</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #10131a;
+      color: white;
+    }
+
+    header {
+      padding: 20px;
+      text-align: center;
+      border-bottom: 1px solid #303642;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .hero {
+      max-width: 850px;
+      margin: auto;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      color: #b9c0cc;
+      font-size: 19px;
+      line-height: 1.6;
+    }
+
+    .box {
+      max-width: 850px;
+      margin: 0 auto 70px;
+      padding: 30px;
+      background: #1a1f29;
+      border-radius: 20px;
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    button {
+      padding: 18px;
+      border: 0;
+      border-radius: 12px;
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      transform: scale(1.02);
+    }
+
+    #result {
+      display: none;
+      margin-top: 25px;
+      padding: 25px;
+      background: #252c38;
+      border-radius: 15px;
+      line-height: 1.6;
+    }
+
+    .price-button {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 18px;
+      background: white;
+      color: black;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    footer {
+      padding: 30px 20px;
+      text-align: center;
+      color: #9ca5b4;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 35px;
+      }
+
+      .buttons {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">✨ GlowCheck</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Finde passende Hautpflege</h1>
+
+      <p>
+        Wähle aus, was dich an deiner Haut stört.
+        GlowCheck zeigt dir allgemeine Pflege-Tipps
+        und passende Produktarten.
+      </p>
+    </section>
+
+    <section class="box">
+      <h2>Was möchtest du verbessern?</h2>
+
+      <div class="buttons">
+        <button onclick="showResult('pickel')">
+          Pickel & Unreinheiten
+        </button>
+
+        <button onclick="showResult('fettig')">
+          Fettige Haut
+        </button>
+
+        <button onclick="showResult('trocken')">
+          Trockene Haut
+        </button>
+
+        <button onclick="showResult('mitesser')">
+          Mitesser
+        </button>
+      </div>
+
+      <div id="result"></div>
+    </section>
+  </main>
+
+  <footer>
+    GlowCheck ist nur eine allgemeine Orientierung
+    und ersetzt keine medizinische Beratung.
+  </footer>
+
+  <script>
+    function showResult(problem) {
+      const result = document.getElementById("result");
+
+      const infos = {
+        pickel: `
+          <h2>Pickel & Unreinheiten</h2>
+          <p>
+            Eine sanfte Reinigung und nicht-komedogene
+            Pflegeprodukte können sinnvoll sein.
+            Drücke Pickel möglichst nicht aus.
+          </p>
+          <p>
+            Bei starken, schmerzhaften oder länger
+            anhaltenden Beschwerden kann ein Hautarzt helfen.
+          </p>
+          <a class="price-button"
+             href="https://www.google.com/search?tbm=shop&q=Hautpflege+gegen+Unreinheiten"
+             target="_blank">
+             Preise suchen
+          </a>
+        `,
+
+        fettig: `
+          <h2>Fettige Haut</h2>
+          <p>
+            Leichte, nicht fettende Pflege und eine
+            sanfte Reinigung können passend sein.
+          </p>
+          <a class="price-button"
+             href="https://www.google.com/search?tbm=shop&q=Pflege+fettige+Haut"
+             target="_blank">
+             Preise suchen
+          </a>
+        `,
+
+        trocken: `
+          <h2>Trockene Haut</h2>
+          <p>
+            Eine milde Reinigung und eine feuchtigkeitsspendende
+            Creme können helfen, die Hautbarriere zu unterstützen.
+          </p>
+          <a class="price-button"
+             href="https://www.google.com/search?tbm=shop&q=Feuchtigkeitscreme+trockene+Haut"
+             target="_blank">
+             Preise suchen
+          </a>
+        `,
+
+        mitesser: `
+          <h2>Mitesser</h2>
+          <p>
+            Eine sanfte Routine und passende, nicht
+            porenverstopfende Produkte können sinnvoll sein.
+          </p>
+          <a class="price-button"
+             href="https://www.google.com/search?tbm=shop&q=Hautpflege+gegen+Mitesser"
+             target="_blank">
+             Preise suchen
+          </a>
+        `
+      };
+
+      result.innerHTML = infos[problem];
+      result.style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
