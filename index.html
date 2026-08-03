@@ -1,3 +1,290 @@
 <button onclick="showResult('groesse')">
   📏 Größe & Haltung
 </button>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>GlowCheck</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #10131a;
+      color: white;
+    }
+
+    header {
+      padding: 22px;
+      text-align: center;
+      border-bottom: 1px solid #303642;
+    }
+
+    .logo {
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 50px 20px;
+    }
+
+    h1 {
+      font-size: 45px;
+      text-align: center;
+    }
+
+    .intro {
+      text-align: center;
+      color: #c2c8d2;
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 40px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    button {
+      padding: 20px;
+      border: 0;
+      border-radius: 14px;
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    #result {
+      display: none;
+      margin-top: 30px;
+      padding: 25px;
+      background: #1d232e;
+      border-radius: 18px;
+      line-height: 1.7;
+    }
+
+    .buy {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 14px 20px;
+      background: white;
+      color: black;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #aab2bf;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 34px;
+      }
+
+      .buttons {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✨ GlowCheck</div>
+</header>
+
+<main>
+
+  <h1>Finde Tipps für dein Aussehen</h1>
+
+  <p class="intro">
+    Wähle ein Thema aus. Du bekommst allgemeine Tipps
+    und kannst passende Produkte suchen.
+  </p>
+
+  <div class="buttons">
+
+    <button onclick="showTips('pickel')">
+      🧴 Pickel & Haut
+    </button>
+
+    <button onclick="showTips('groesse')">
+      📏 Größe & Haltung
+    </button>
+
+    <button onclick="showTips('haare')">
+      💇 Haare
+    </button>
+
+    <button onclick="showTips('style')">
+      👕 Style
+    </button>
+
+  </div>
+
+  <div id="result"></div>
+
+</main>
+
+<footer>
+  GlowCheck gibt allgemeine Tipps und ersetzt keine
+  medizinische Beratung.
+</footer>
+
+<script>
+
+function showTips(thema) {
+
+  const result = document.getElementById("result");
+
+  const tips = {
+
+    pickel: `
+      <h2>🧴 Pickel & Haut</h2>
+
+      <p>
+        Reinige dein Gesicht sanft und vermeide es,
+        Pickel ständig anzufassen oder auszudrücken.
+      </p>
+
+      <p>
+        Verwende möglichst milde Produkte und teste
+        neue Produkte vorsichtig.
+      </p>
+
+      <a class="buy"
+      href="https://www.google.com/search?tbm=shop&q=Hautpflege+gegen+Pickel"
+      target="_blank">
+      🔎 Produkte und Preise suchen
+      </a>
+    `,
+
+    groesse: `
+      <h2>📏 Größe & Haltung</h2>
+
+      <p>
+        Wie groß du wirst, hängt stark von deiner
+        Genetik und deiner normalen Entwicklung ab.
+        Es gibt keine Creme oder Tablette, die dich
+        garantiert größer macht.
+      </p>
+
+      <h3>Tipps für gesundes Wachstum</h3>
+
+      <p>
+        💤 <b>Genug schlafen:</b><br>
+        Regelmäßiger Schlaf hilft deinem Körper bei
+        Erholung und Entwicklung.
+      </p>
+
+      <p>
+        🥗 <b>Abwechslungsreich essen:</b><br>
+        Eine ausgewogene Ernährung unterstützt deinen
+        Körper. Du musst keine teuren Spezialprodukte
+        kaufen.
+      </p>
+
+      <p>
+        🏃 <b>Regelmäßig bewegen:</b><br>
+        Sport kann Muskeln, Knochen, Fitness und
+        Körpergefühl unterstützen.
+      </p>
+
+      <p>
+        🧍 <b>Aufrechte Haltung:</b><br>
+        Gerade stehen und sitzen kann dich größer und
+        selbstbewusster wirken lassen.
+      </p>
+
+      <p>
+        📱 <b>Pausen machen:</b><br>
+        Wenn du lange am Handy oder Schreibtisch sitzt,
+        steh zwischendurch auf und bewege dich.
+      </p>
+
+      <h3>Passende Sachen</h3>
+
+      <p>
+        Bequeme Sportschuhe oder Trainingskleidung
+        können Bewegung angenehmer machen. Sie machen
+        dich aber nicht größer.
+      </p>
+
+      <a class="buy"
+      href="https://www.google.com/search?tbm=shop&q=bequeme+Sportschuhe+Jugendliche"
+      target="_blank">
+      🛒 Sportschuhe und Preise suchen
+      </a>
+    `,
+
+    haare: `
+      <h2>💇 Haar-Tipps</h2>
+
+      <p>
+        Eine Frisur, die zu deiner Haarstruktur passt,
+        kann dein Aussehen stark verändern.
+      </p>
+
+      <p>
+        Wasche deine Haare nicht unnötig oft und
+        benutze Produkte, die zu deinem Haartyp passen.
+      </p>
+
+      <a class="buy"
+      href="https://www.google.com/search?tbm=shop&q=Haarpflege"
+      target="_blank">
+      🔎 Haarprodukte suchen
+      </a>
+    `,
+
+    style: `
+      <h2>👕 Style-Tipps</h2>
+
+      <p>
+        Kleidung, die gut sitzt und sauber ist, wirkt
+        oft besser als teure Marken.
+      </p>
+
+      <p>
+        Starte mit einfachen Farben und finde nach und
+        nach deinen eigenen Stil.
+      </p>
+
+      <a class="buy"
+      href="https://www.google.com/search?tbm=shop&q=Kleidung+Jugendliche"
+      target="_blank">
+      🛒 Kleidung und Preise suchen
+      </a>
+    `
+
+  };
+
+  result.innerHTML = tips[thema];
+  result.style.display = "block";
+
+  result.scrollIntoView({
+    behavior: "smooth"
+  });
+
+}
+
+</script>
+
+</body>
+</html>
