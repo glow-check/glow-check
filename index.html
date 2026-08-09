@@ -1,285 +1,1105 @@
-
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>GlowCheck</title>
+<title>GlowCheck – Dein persönlicher Glow-Plan</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #10131a;
-      color: white;
-    }
+html {
+  scroll-behavior: smooth;
+}
 
-    header {
-      padding: 22px;
-      text-align: center;
-      border-bottom: 1px solid #303642;
-    }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #0b0f17;
+  color: #ffffff;
+}
 
-    .logo {
-      font-size: 30px;
-      font-weight: bold;
-    }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(11,15,23,0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #252d3b;
+}
 
-    main {
-      max-width: 900px;
-      margin: auto;
-      padding: 50px 20px;
-    }
+.nav {
+  max-width: 1100px;
+  margin: auto;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
 
-    h1 {
-      font-size: 45px;
-      text-align: center;
-    }
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+}
 
-    .intro {
-      text-align: center;
-      color: #c2c8d2;
-      font-size: 18px;
-      line-height: 1.6;
-      margin-bottom: 40px;
-    }
+.logo span {
+  color: #8b7cff;
+}
 
-    .buttons {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 15px;
-    }
+.nav button {
+  background: #202838;
+  color: white;
+  border: 1px solid #343e51;
+  padding: 9px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
 
-    button {
-      padding: 20px;
-      border: 0;
-      border-radius: 14px;
-      font-size: 17px;
-      cursor: pointer;
-    }
+.hero {
+  max-width: 1000px;
+  margin: auto;
+  padding: 85px 20px 55px;
+  text-align: center;
+}
 
-    #result {
-      display: none;
-      margin-top: 30px;
-      padding: 25px;
-      background: #1d232e;
-      border-radius: 18px;
-      line-height: 1.7;
-    }
+.badge {
+  display: inline-block;
+  background: #19152b;
+  border: 1px solid #413777;
+  color: #b8adff;
+  padding: 8px 13px;
+  border-radius: 30px;
+  font-size: 14px;
+}
 
-    .buy {
-      display: inline-block;
-      margin-top: 15px;
-      padding: 14px 20px;
-      background: white;
-      color: black;
-      text-decoration: none;
-      border-radius: 10px;
-      font-weight: bold;
-    }
+h1 {
+  font-size: clamp(42px, 8vw, 72px);
+  line-height: 1;
+  margin: 22px 0;
+}
 
-    footer {
-      text-align: center;
-      padding: 30px;
-      color: #aab2bf;
-    }
+.gradient {
+  background: linear-gradient(90deg, #9d8cff, #62d8ff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
 
-    @media (max-width: 600px) {
-      h1 {
-        font-size: 34px;
-      }
+.hero p {
+  max-width: 650px;
+  margin: auto;
+  color: #aeb7c7;
+  font-size: 19px;
+  line-height: 1.7;
+}
 
-      .buttons {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+.primary {
+  margin-top: 30px;
+  padding: 16px 25px;
+  border: 0;
+  border-radius: 13px;
+  background: #ffffff;
+  color: #10131a;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.primary:hover {
+  transform: translateY(-2px);
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: #151b26;
+  border: 1px solid #293242;
+  border-radius: 20px;
+  padding: 28px;
+  margin-bottom: 25px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.section-title h2 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.section-title p {
+  color: #9ea8b8;
+}
+
+.question {
+  margin-bottom: 28px;
+}
+
+.question h3 {
+  margin-bottom: 14px;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.option {
+  background: #202838;
+  color: white;
+  border: 1px solid #303b4e;
+  padding: 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.option:hover,
+.option.selected {
+  border-color: #9588ff;
+  background: #292543;
+}
+
+.range-box {
+  margin-top: 15px;
+}
+
+input[type="range"] {
+  width: 100%;
+}
+
+.range-value {
+  font-size: 22px;
+  font-weight: bold;
+  color: #b9afff;
+}
+
+.result {
+  margin-top: 30px;
+}
+
+.result-head {
+  text-align: center;
+  padding: 15px 0 25px;
+}
+
+.result-head .emoji {
+  font-size: 55px;
+}
+
+.result-head h2 {
+  font-size: 35px;
+  margin: 10px 0;
+}
+
+.result-head p {
+  color: #adb6c5;
+  line-height: 1.6;
+}
+
+.score {
+  height: 12px;
+  background: #252e3d;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0 30px;
+}
+
+.score-fill {
+  height: 100%;
+  width: 72%;
+  background: linear-gradient(90deg, #8c7cff, #61d7ff);
+  border-radius: 20px;
+}
+
+.tip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.tip {
+  background: #1d2430;
+  border: 1px solid #2c3748;
+  border-radius: 15px;
+  padding: 20px;
+}
+
+.tip h3 {
+  margin-top: 0;
+}
+
+.tip p {
+  color: #adb6c5;
+  line-height: 1.6;
+}
+
+.plan {
+  display: grid;
+  gap: 12px;
+}
+
+.day {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px;
+  background: #1c2330;
+  border: 1px solid #2b3546;
+  border-radius: 13px;
+}
+
+.day input {
+  width: 20px;
+  height: 20px;
+  accent-color: #8f82ff;
+}
+
+.day label {
+  cursor: pointer;
+  line-height: 1.5;
+}
+
+.day.done label {
+  text-decoration: line-through;
+  color: #737d8d;
+}
+
+.progress-box {
+  margin: 20px 0;
+  padding: 20px;
+  background: #191f2b;
+  border-radius: 15px;
+}
+
+.progress-number {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.progress-bar {
+  height: 12px;
+  background: #2a3444;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.progress-inner {
+  height: 100%;
+  background: #8e82ff;
+  width: 0%;
+  transition: 0.3s;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.product {
+  background: #1c2330;
+  border: 1px solid #2c3747;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+.product-icon {
+  font-size: 40px;
+}
+
+.product h3 {
+  margin-bottom: 8px;
+}
+
+.product p {
+  color: #aab4c3;
+  line-height: 1.5;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.product a {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 11px 15px;
+  border-radius: 9px;
+  background: white;
+  color: #111;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.warning {
+  background: #211e18;
+  border: 1px solid #51452c;
+  padding: 18px;
+  border-radius: 14px;
+  color: #d8c7a4;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  color: #727d8d;
+  padding: 50px 20px;
+  line-height: 1.7;
+}
+
+@media(max-width: 700px) {
+
+  .options,
+  .tip-grid,
+  .products {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 45px;
+  }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">✨ GlowCheck</div>
+  <div class="nav">
+    <div class="logo">✨ Glow<span>Check</span></div>
+    <button onclick="resetApp()">Zurücksetzen</button>
+  </div>
 </header>
 
-<main>
+<section class="hero">
 
-  <h1>Finde Tipps für dein Aussehen</h1>
+  <div class="badge">
+    Dein persönlicher Glow-Plan
+  </div>
 
-  <p class="intro">
-    Wähle ein Thema aus. Du bekommst allgemeine Tipps
-    und kannst passende Produkte suchen.
+  <h1>
+    Werde die beste Version von <span class="gradient">dir.</span>
+  </h1>
+
+  <p>
+    Beantworte ein paar Fragen und bekomme einen
+    einfachen Plan mit Tipps für Haut, Haare, Style,
+    Fitness und Alltag.
   </p>
 
-  <div class="buttons">
+  <button class="primary" onclick="startCheck()">
+    Mein GlowCheck starten →
+  </button>
 
-    <button onclick="showTips('pickel')">
-      🧴 Pickel & Haut
-    </button>
+</section>
 
-    <button onclick="showTips('groesse')">
-      📏 Größe & Haltung
-    </button>
+<div class="container">
 
-    <button onclick="showTips('haare')">
-      💇 Haare
-    </button>
+<section id="checkSection" class="card hidden">
 
-    <button onclick="showTips('style')">
-      👕 Style
-    </button>
+  <div class="section-title">
+    <h2>🧠 Dein GlowCheck</h2>
+    <p>Es gibt keine richtigen oder falschen Antworten.</p>
+  </div>
+
+  <div class="question">
+    <h3>1. Was möchtest du hauptsächlich verbessern?</h3>
+
+    <div class="options">
+
+      <button class="option" onclick="selectOption(this,'focus','Haut')">
+        🧴 Haut
+      </button>
+
+      <button class="option" onclick="selectOption(this,'focus','Haare')">
+        💇 Haare
+      </button>
+
+      <button class="option" onclick="selectOption(this,'focus','Style')">
+        👕 Style
+      </button>
+
+      <button class="option" onclick="selectOption(this,'focus','Fitness')">
+        🏃 Fitness
+      </button>
+
+    </div>
+  </div>
+
+  <div class="question">
+
+    <h3>2. Wie viel Zeit möchtest du investieren?</h3>
+
+    <div class="options">
+
+      <button class="option" onclick="selectOption(this,'time','5 Minuten')">
+        ⚡ 5 Minuten
+      </button>
+
+      <button class="option" onclick="selectOption(this,'time','15 Minuten')">
+        🔥 15 Minuten
+      </button>
+
+      <button class="option" onclick="selectOption(this,'time','30+ Minuten')">
+        💪 30+ Minuten
+      </button>
+
+    </div>
 
   </div>
 
-  <div id="result"></div>
+  <div class="question">
 
-</main>
+    <h3>3. Wie viel möchtest du ungefähr ausgeben?</h3>
+
+    <div class="range-box">
+
+      <div class="range-value">
+        <span id="budgetValue">20</span> €
+      </div>
+
+      <input
+        id="budget"
+        type="range"
+        min="0"
+        max="100"
+        value="20"
+        oninput="updateBudget()"
+      >
+
+    </div>
+
+  </div>
+
+  <button class="primary" onclick="createPlan()">
+    ✨ Mein Ergebnis erstellen
+  </button>
+
+</section>
+
+
+<section id="resultSection" class="card hidden">
+
+  <div class="result">
+
+    <div class="result-head">
+
+      <div class="emoji">✨</div>
+
+      <h2 id="resultTitle">
+        Dein Glow-Plan
+      </h2>
+
+      <p id="resultText"></p>
+
+    </div>
+
+    <div class="progress-box">
+
+      <div class="progress-number">
+        Dein Fortschritt: <span id="progressText">0%</span>
+      </div>
+
+      <div class="progress-bar">
+        <div id="progressInner" class="progress-inner"></div>
+      </div>
+
+    </div>
+
+    <h2>🎯 Deine wichtigsten Tipps</h2>
+
+    <div id="tips" class="tip-grid"></div>
+
+    <br>
+
+    <h2>🗓️ Dein 7-Tage-Plan</h2>
+
+    <p style="color:#aeb7c7;">
+      Hake die Aufgaben ab. Dein Fortschritt wird
+      automatisch auf deinem Gerät gespeichert.
+    </p>
+
+    <div id="plan" class="plan"></div>
+
+    <br>
+
+    <h2>🛒 Passende Produkte</h2>
+
+    <p style="color:#aeb7c7;">
+      Produkte sind nur Beispiele. Du brauchst nicht
+      möglichst viele Produkte, um gut auszusehen.
+    </p>
+
+    <div id="products" class="products"></div>
+
+    <br>
+
+    <div class="warning">
+
+      💡 <b>GlowCheck-Tipp:</b><br><br>
+
+      Mehr Produkte bedeuten nicht automatisch bessere
+      Ergebnisse. Starte lieber mit wenigen Dingen und
+      bleib konsequent.
+
+    </div>
+
+  </div>
+
+</section>
+
+</div>
 
 <footer>
-  GlowCheck gibt allgemeine Tipps und ersetzt keine
-  medizinische Beratung.
+
+  ✨ GlowCheck<br><br>
+
+  Allgemeine Informationen und Lifestyle-Tipps.
+  GlowCheck stellt keine medizinische Diagnose dar.
+
 </footer>
+
 
 <script>
 
-function showTips(thema) {
+let userData = {
+  focus: "",
+  time: "",
+  budget: 20
+};
 
-  const result = document.getElementById("result");
 
-  const tips = {
+function startCheck() {
 
-    pickel: `
-      <h2>🧴 Pickel & Haut</h2>
+  const section = document.getElementById("checkSection");
 
-      <p>
-        Reinige dein Gesicht sanft und vermeide es,
-        Pickel ständig anzufassen oder auszudrücken.
-      </p>
+  section.classList.remove("hidden");
 
-      <p>
-        Verwende möglichst milde Produkte und teste
-        neue Produkte vorsichtig.
-      </p>
+  section.scrollIntoView({
+    behavior: "smooth"
+  });
+}
 
-      <a class="buy"
-      href="https://www.google.com/search?tbm=shop&q=Hautpflege+gegen+Pickel"
-      target="_blank">
-      🔎 Produkte und Preise suchen
-      </a>
-    `,
 
-    groesse: `
-      <h2>📏 Größe & Haltung</h2>
+function selectOption(element, category, value) {
 
-      <p>
-        Wie groß du wirst, hängt stark von deiner
-        Genetik und deiner normalen Entwicklung ab.
-        Es gibt keine Creme oder Tablette, die dich
-        garantiert größer macht.
-      </p>
+  const buttons =
+    element.parentElement.querySelectorAll(".option");
 
-      <h3>Tipps für gesundes Wachstum</h3>
+  buttons.forEach(button => {
+    button.classList.remove("selected");
+  });
 
-      <p>
-        💤 <b>Genug schlafen:</b><br>
-        Regelmäßiger Schlaf hilft deinem Körper bei
-        Erholung und Entwicklung.
-      </p>
+  element.classList.add("selected");
 
-      <p>
-        🥗 <b>Abwechslungsreich essen:</b><br>
-        Eine ausgewogene Ernährung unterstützt deinen
-        Körper. Du musst keine teuren Spezialprodukte
-        kaufen.
-      </p>
+  userData[category] = value;
+}
 
-      <p>
-        🏃 <b>Regelmäßig bewegen:</b><br>
-        Sport kann Muskeln, Knochen, Fitness und
-        Körpergefühl unterstützen.
-      </p>
 
-      <p>
-        🧍 <b>Aufrechte Haltung:</b><br>
-        Gerade stehen und sitzen kann dich größer und
-        selbstbewusster wirken lassen.
-      </p>
+function updateBudget() {
 
-      <p>
-        📱 <b>Pausen machen:</b><br>
-        Wenn du lange am Handy oder Schreibtisch sitzt,
-        steh zwischendurch auf und bewege dich.
-      </p>
+  const value =
+    document.getElementById("budget").value;
 
-      <h3>Passende Sachen</h3>
+  userData.budget = value;
 
-      <p>
-        Bequeme Sportschuhe oder Trainingskleidung
-        können Bewegung angenehmer machen. Sie machen
-        dich aber nicht größer.
-      </p>
+  document.getElementById("budgetValue").textContent = value;
+}
 
-      <a class="buy"
-      href="https://www.google.com/search?tbm=shop&q=bequeme+Sportschuhe+Jugendliche"
-      target="_blank">
-      🛒 Sportschuhe und Preise suchen
-      </a>
-    `,
 
-    haare: `
-      <h2>💇 Haar-Tipps</h2>
+function createPlan() {
 
-      <p>
-        Eine Frisur, die zu deiner Haarstruktur passt,
-        kann dein Aussehen stark verändern.
-      </p>
+  if (!userData.focus) {
 
-      <p>
-        Wasche deine Haare nicht unnötig oft und
-        benutze Produkte, die zu deinem Haartyp passen.
-      </p>
+    alert("Wähle zuerst aus, was du verbessern möchtest.");
 
-      <a class="buy"
-      href="https://www.google.com/search?tbm=shop&q=Haarpflege"
-      target="_blank">
-      🔎 Haarprodukte suchen
-      </a>
-    `,
+    return;
+  }
 
-    style: `
-      <h2>👕 Style-Tipps</h2>
+  if (!userData.time) {
 
-      <p>
-        Kleidung, die gut sitzt und sauber ist, wirkt
-        oft besser als teure Marken.
-      </p>
+    alert("Wähle noch aus, wie viel Zeit du investieren möchtest.");
 
-      <p>
-        Starte mit einfachen Farben und finde nach und
-        nach deinen eigenen Stil.
-      </p>
+    return;
+  }
 
-      <a class="buy"
-      href="https://www.google.com/search?tbm=shop&q=Kleidung+Jugendliche"
-      target="_blank">
-      🛒 Kleidung und Preise suchen
-      </a>
-    `
+  localStorage.setItem(
+    "glowcheckUser",
+    JSON.stringify(userData)
+  );
 
-  };
+  showResult();
 
-  result.innerHTML = tips[thema];
-  result.style.display = "block";
+}
+
+
+function showResult() {
+
+  const result =
+    document.getElementById("resultSection");
+
+  result.classList.remove("hidden");
 
   result.scrollIntoView({
     behavior: "smooth"
   });
+
+  const title =
+    document.getElementById("resultTitle");
+
+  const text =
+    document.getElementById("resultText");
+
+  const tips =
+    document.getElementById("tips");
+
+  const products =
+    document.getElementById("products");
+
+  let titleText = "";
+  let description = "";
+  let tipList = [];
+  let productList = [];
+
+  if (userData.focus === "Haut") {
+
+    titleText = "Dein Haut-Fokus 🧴";
+
+    description =
+      "Konzentriere dich auf eine einfache und regelmäßige Routine. Du brauchst nicht zehn verschiedene Produkte.";
+
+    tipList = [
+
+      [
+        "🧼 Sanft reinigen",
+        "Reinige deine Haut vorsichtig und vermeide starkes Schrubben."
+      ],
+
+      [
+        "💧 Feuchtigkeit",
+        "Eine passende Feuchtigkeitspflege kann helfen, die Hautbarriere zu unterstützen."
+      ],
+
+      [
+        "☀️ Sonnenschutz",
+        "Sonnenschutz ist ein wichtiger Teil einer Hautpflege-Routine."
+      ],
+
+      [
+        "🙅 Nicht ausdrücken",
+        "Ständiges Ausdrücken von Pickeln kann die Haut zusätzlich reizen."
+      ]
+
+    ];
+
+    productList = [
+
+      [
+        "🧴",
+        "Sanfte Reinigung",
+        "Eine milde Reinigung für die tägliche Routine.",
+        "Pflegeprodukte suchen",
+        "Gesichtsreinigung"
+      ],
+
+      [
+        "💧",
+        "Feuchtigkeitspflege",
+        "Eine einfache, leichte Pflege.",
+        "Feuchtigkeitscreme suchen",
+        "Feuchtigkeitscreme"
+      ]
+
+    ];
+
+  }
+
+  else if (userData.focus === "Haare") {
+
+    titleText = "Dein Haar-Fokus 💇";
+
+    description =
+      "Gesundes Haar beginnt meistens mit einer einfachen Routine und einer Frisur, die zu deiner Haarstruktur passt.";
+
+    tipList = [
+
+      [
+        "🚿 Nicht übertreiben",
+        "Wasche deine Haare passend zu deinem Haartyp und deinen Bedürfnissen."
+      ],
+
+      [
+        "🧴 Pflege",
+        "Bei trockenem oder strapaziertem Haar kann eine passende Pflege sinnvoll sein."
+      ],
+
+      [
+        "✂️ Gute Frisur",
+        "Eine passende Frisur kann dein gesamtes Aussehen verändern."
+      ],
+
+      [
+        "🔥 Hitze reduzieren",
+        "Sehr häufige starke Hitze kann Haare strapazieren."
+      ]
+
+    ];
+
+    productList = [
+
+      [
+        "🧴",
+        "Shampoo",
+        "Wähle ein Shampoo passend zu deinem Haartyp.",
+        "Shampoo suchen",
+        "Shampoo"
+      ],
+
+      [
+        "✨",
+        "Haarpflege",
+        "Eine passende Pflege kann trockene Haare unterstützen.",
+        "Haarpflege suchen",
+        "Haarpflege"
+      ]
+
+    ];
+
+  }
+
+  else if (userData.focus === "Style") {
+
+    titleText = "Dein Style-Fokus 👕";
+
+    description =
+      "Du brauchst keine teuren Marken. Wichtig sind Passform, Sauberkeit und ein Stil, in dem du dich wohlfühlst.";
+
+    tipList = [
+
+      [
+        "👕 Passform",
+        "Kleidung, die gut sitzt, wirkt oft besser als besonders teure Kleidung."
+      ],
+
+      [
+        "🎨 Farben",
+        "Starte mit wenigen Farben, die gut miteinander kombinierbar sind."
+      ],
+
+      [
+        "👟 Schuhe",
+        "Saubere und passende Schuhe können ein Outfit stark verändern."
+      ],
+
+      [
+        "🧼 Sauberkeit",
+        "Saubere Kleidung und gepflegte Sachen machen einen großen Unterschied."
+      ]
+
+    ];
+
+    productList = [
+
+      [
+        "👕",
+        "Basics",
+        "Einfache Kleidungsstücke, die sich gut kombinieren lassen.",
+        "Kleidung suchen",
+        "Basics Kleidung"
+      ],
+
+      [
+        "👟",
+        "Sneaker",
+        "Ein vielseitiges Paar Schuhe kann viele Outfits ergänzen.",
+        "Sneaker suchen",
+        "Sneaker"
+      ]
+
+    ];
+
+  }
+
+  else {
+
+    titleText = "Dein Fitness-Fokus 🏃";
+
+    description =
+      "Konzentriere dich auf Bewegung, Erholung und regelmäßige Gewohnheiten statt auf extreme Programme.";
+
+    tipList = [
+
+      [
+        "🏃 Bewegung",
+        "Bewege dich regelmäßig und such dir Sport, der dir Spaß macht."
+      ],
+
+      [
+        "💪 Technik",
+        "Bei Übungen ist eine saubere Technik wichtiger als möglichst viel Gewicht."
+      ],
+
+      [
+        "😴 Erholung",
+        "Dein Körper braucht auch Pausen und ausreichend Schlaf."
+      ],
+
+      [
+        "🥗 Ernährung",
+        "Eine ausgewogene Ernährung unterstützt deinen Körper."
+      ]
+
+    ];
+
+    productList = [
+
+      [
+        "👟",
+        "Sportschuhe",
+        "Bequeme Schuhe können Sport angenehmer machen.",
+        "Sportschuhe suchen",
+        "Sportschuhe"
+      ],
+
+      [
+        "🏋️",
+        "Sportzubehör",
+        "Einfaches Zubehör kann für bestimmte Sportarten praktisch sein.",
+        "Sportzubehör suchen",
+        "Sportzubehör"
+      ]
+
+    ];
+
+  }
+
+
+  title.textContent = titleText;
+
+  text.textContent =
+    description +
+    " Dein Budget: " +
+    userData.budget +
+    " €.";
+
+  tips.innerHTML = "";
+
+  tipList.forEach(tip => {
+
+    tips.innerHTML += `
+
+      <div class="tip">
+
+        <h3>${tip[0]}</h3>
+
+        <p>${tip[1]}</p>
+
+      </div>
+
+    `;
+
+  });
+
+
+  products.innerHTML = "";
+
+  productList.forEach(product => {
+
+    const search =
+      encodeURIComponent(product[4]);
+
+    products.innerHTML += `
+
+      <div class="product">
+
+        <div class="product-icon">
+          ${product[0]}
+        </div>
+
+        <h3>${product[1]}</h3>
+
+        <p>${product[2]}</p>
+
+        <div class="price">
+          Budget: bis ${userData.budget} €
+        </div>
+
+        <a
+          href="https://www.google.com/search?tbm=shop&q=${search}"
+          target="_blank">
+
+          🔎 Preise vergleichen
+
+        </a>
+
+      </div>
+
+    `;
+
+  });
+
+
+  createPlanTasks();
+
+}
+
+
+function createPlanTasks() {
+
+  const plan =
+    document.getElementById("plan");
+
+  plan.innerHTML = "";
+
+  const tasks = [
+
+    "Heute genug schlafen und eine feste Schlafenszeit anpeilen.",
+
+    "20–30 Minuten Bewegung oder Sport machen.",
+
+    "Deine Haut- oder Haarpflege-Routine durchführen.",
+
+    "Ein Outfit auswählen, in dem du dich wohlfühlst.",
+
+    "Genug trinken und abwechslungsreich essen.",
+
+    "Heute mindestens 30 Minuten weniger unnötig am Handy verbringen.",
+
+    "Wochencheck: Was hat diese Woche gut funktioniert?"
+
+  ];
+
+
+  tasks.forEach((task, index) => {
+
+    const saved =
+      localStorage.getItem("glowTask" + index) === "true";
+
+    plan.innerHTML += `
+
+      <div class="day ${saved ? "done" : ""}">
+
+        <input
+          type="checkbox"
+          id="task${index}"
+          ${saved ? "checked" : ""}
+          onchange="toggleTask(${index})">
+
+        <label for="task${index}">
+          <b>Tag ${index + 1}</b><br>
+          ${task}
+        </label>
+
+      </div>
+
+    `;
+
+  });
+
+  updateProgress();
+
+}
+
+
+function toggleTask(index) {
+
+  const checkbox =
+    document.getElementById("task" + index);
+
+  localStorage.setItem(
+    "glowTask" + index,
+    checkbox.checked
+  );
+
+  checkbox.parentElement.classList.toggle(
+    "done",
+    checkbox.checked
+  );
+
+  updateProgress();
+}
+
+
+function updateProgress() {
+
+  let completed = 0;
+
+  for (let i = 0; i < 7; i++) {
+
+    if (
+      localStorage.getItem("glowTask" + i) === "true"
+    ) {
+
+      completed++;
+
+    }
+
+  }
+
+  const percentage =
+    Math.round((completed / 7) * 100);
+
+  document.getElementById("progressText")
+    .textContent = percentage + "%";
+
+  document.getElementById("progressInner")
+    .style.width = percentage + "%";
+}
+
+
+function resetApp() {
+
+  const confirmReset =
+    confirm(
+      "Willst du deinen GlowCheck wirklich zurücksetzen?"
+    );
+
+  if (!confirmReset) return;
+
+  localStorage.clear();
+
+  location.reload();
+
+}
+
+
+/* Gespeicherten Check laden */
+
+const savedUser =
+  localStorage.getItem("glowcheckUser");
+
+if (savedUser) {
+
+  try {
+
+    userData =
+      JSON.parse(savedUser);
+
+  } catch (error) {
+
+    console.log("Keine gespeicherten Daten.");
+
+  }
 
 }
 
