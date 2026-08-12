@@ -1,1038 +1,3467 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>GlowCheck ✨</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="GlowCheck – dein persönlicher Guide für Haut, Haare, Style, Fitness, Haltung, Schlaf und Pflege.">
+
+<title>GlowCheck ✨ – Dein persönlicher Plan</title>
 
 <style>
-*{box-sizing:border-box}
+
+/* =========================================================
+   GLOWCHECK
+   Complete single-file website
+========================================================= */
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
 body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#0b0f17;
-color:white;
+    font-family:
+        Inter,
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background:#080b12;
+    color:#f7f7fb;
+    line-height:1.6;
+    overflow-x:hidden;
 }
+
+button,
+input{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+a{
+    color:inherit;
+}
+
+
+/* =========================================================
+   VARIABLES
+========================================================= */
+
+:root{
+
+    --bg:#080b12;
+    --card:#121722;
+    --card2:#171d29;
+    --border:#273044;
+
+    --text:#f7f7fb;
+    --muted:#98a3b5;
+
+    --purple:#8f7cff;
+    --purple2:#b0a5ff;
+
+    --blue:#5bdcff;
+
+    --success:#65e6a1;
+
+    --danger:#ff7070;
+
+    --shadow:
+        0 20px 70px rgba(0,0,0,.35);
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
 header{
-position:sticky;
-top:0;
-z-index:10;
-background:#10151f;
-border-bottom:1px solid #293242;
+
+    position:sticky;
+    top:0;
+    z-index:999;
+
+    background:rgba(8,11,18,.82);
+
+    backdrop-filter:blur(18px);
+
+    border-bottom:
+        1px solid rgba(255,255,255,.07);
 }
+
 .nav{
-max-width:1000px;
-margin:auto;
-padding:16px 20px;
-display:flex;
-justify-content:space-between;
-align-items:center;
+
+    max-width:1120px;
+
+    margin:auto;
+
+    padding:
+        15px
+        20px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
 }
+
 .logo{
-font-size:25px;
-font-weight:bold;
+
+    font-size:24px;
+
+    font-weight:900;
+
+    letter-spacing:-.8px;
 }
-.logo span{color:#9588ff}
-.nav button{
-background:#202838;
-color:white;
-border:1px solid #374154;
-padding:9px 13px;
-border-radius:10px;
+
+.logo span{
+
+    color:var(--purple2);
 }
+
+.nav-right{
+
+    display:flex;
+
+    gap:8px;
+
+    align-items:center;
+}
+
+.nav-btn{
+
+    border:1px solid var(--border);
+
+    background:#151b27;
+
+    color:white;
+
+    padding:
+        9px
+        13px;
+
+    border-radius:10px;
+}
+
+.nav-btn:hover{
+
+    background:#20283a;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
 .hero{
-text-align:center;
-max-width:900px;
-margin:auto;
-padding:80px 20px 50px;
+
+    max-width:1050px;
+
+    margin:auto;
+
+    padding:
+        90px
+        20px
+        75px;
+
+    text-align:center;
 }
+
 .badge{
-display:inline-block;
-padding:8px 14px;
-border-radius:30px;
-background:#1b1730;
-border:1px solid #51458e;
-color:#b9afff;
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    padding:
+        8px
+        14px;
+
+    border-radius:999px;
+
+    background:#17132a;
+
+    border:
+        1px solid #463b7b;
+
+    color:#c0b8ff;
+
+    font-size:14px;
+
+    font-weight:700;
 }
-h1{
-font-size:clamp(42px,8vw,70px);
-margin:20px 0;
-line-height:1;
+
+.hero h1{
+
+    margin-top:24px;
+
+    font-size:
+        clamp(45px,8vw,82px);
+
+    line-height:.98;
+
+    letter-spacing:-3px;
 }
+
 .gradient{
-background:linear-gradient(90deg,#a28fff,#5edbff);
--webkit-background-clip:text;
-color:transparent;
+
+    background:
+        linear-gradient(
+            100deg,
+            #a89cff,
+            #62ddff
+        );
+
+    -webkit-background-clip:text;
+
+    background-clip:text;
+
+    color:transparent;
 }
+
 .hero p{
-color:#aeb7c7;
-font-size:18px;
-line-height:1.6;
+
+    max-width:700px;
+
+    margin:
+        25px
+        auto
+        0;
+
+    color:var(--muted);
+
+    font-size:19px;
+
+    line-height:1.75;
 }
+
+.hero-buttons{
+
+    margin-top:32px;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+}
+
 .primary{
-border:0;
-background:white;
-color:#111;
-padding:15px 22px;
-border-radius:12px;
-font-size:16px;
-font-weight:bold;
-cursor:pointer;
-margin-top:20px;
+
+    border:0;
+
+    background:white;
+
+    color:#090b10;
+
+    padding:
+        15px
+        22px;
+
+    border-radius:13px;
+
+    font-weight:800;
+
+    transition:.2s;
+
+    box-shadow:
+        0 12px 35px rgba(255,255,255,.08);
 }
+
+.primary:hover{
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 16px 45px rgba(255,255,255,.13);
+}
+
+.secondary{
+
+    border:
+        1px solid var(--border);
+
+    background:#151b27;
+
+    color:white;
+
+    padding:
+        15px
+        22px;
+
+    border-radius:13px;
+
+    font-weight:700;
+}
+
+.secondary:hover{
+
+    background:#202838;
+}
+
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
 .container{
-max-width:1000px;
-margin:auto;
-padding:20px;
+
+    max-width:1050px;
+
+    margin:auto;
+
+    padding:
+        0
+        20px
+        50px;
 }
+
+
+/* =========================================================
+   CARDS
+========================================================= */
+
 .card{
-background:#151b26;
-border:1px solid #293242;
-border-radius:20px;
-padding:28px;
-margin-bottom:25px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(24,31,44,.96),
+            rgba(15,20,30,.96)
+        );
+
+    border:
+        1px solid var(--border);
+
+    border-radius:22px;
+
+    padding:30px;
+
+    margin-bottom:22px;
+
+    box-shadow:var(--shadow);
 }
-.hidden{display:none}
-.center{text-align:center}
+
+.hidden{
+    display:none !important;
+}
+
+.section-head{
+
+    text-align:center;
+
+    margin-bottom:30px;
+}
+
+.section-head h2{
+
+    font-size:32px;
+
+    letter-spacing:-1px;
+}
+
+.section-head p{
+
+    margin-top:8px;
+
+    color:var(--muted);
+}
+
+
+/* =========================================================
+   QUICK FEATURES
+========================================================= */
+
+.feature-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:12px;
+}
+
+.feature{
+
+    padding:20px;
+
+    background:#111722;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:16px;
+
+    text-align:center;
+}
+
+.feature-icon{
+
+    font-size:30px;
+
+    margin-bottom:7px;
+}
+
+.feature strong{
+
+    display:block;
+
+    font-size:15px;
+}
+
+.feature span{
+
+    color:var(--muted);
+
+    font-size:13px;
+}
+
+
+/* =========================================================
+   QUESTIONS
+========================================================= */
+
 .question{
-margin-bottom:30px;
+
+    margin-bottom:35px;
 }
+
+.question h3{
+
+    font-size:19px;
+
+    margin-bottom:14px;
+}
+
+.question-sub{
+
+    color:var(--muted);
+
+    font-size:14px;
+
+    margin-bottom:14px;
+}
+
 .options{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:12px;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:11px;
 }
+
 .option{
-background:#202838;
-color:white;
-border:1px solid #344055;
-padding:18px;
-border-radius:13px;
-font-size:16px;
-cursor:pointer;
-text-align:left;
+
+    border:
+        1px solid #303b50;
+
+    background:#1a2230;
+
+    color:white;
+
+    padding:17px;
+
+    border-radius:14px;
+
+    text-align:left;
+
+    transition:.15s;
 }
+
 .option:hover{
-border-color:#9588ff;
+
+    border-color:
+        var(--purple);
+
+    transform:
+        translateY(-1px);
 }
+
 .option.selected{
-background:#3b3268;
-border-color:#a294ff;
-box-shadow:0 0 0 2px #7163c7;
+
+    background:
+        linear-gradient(
+            135deg,
+            #3b326d,
+            #29254d
+        );
+
+    border-color:
+        #9d91ff;
+
+    box-shadow:
+        0 0 0 2px
+        rgba(143,124,255,.15);
 }
-.selected{
-color:#c4bbff;
+
+.option .small{
+
+    display:block;
+
+    margin-top:4px;
+
+    color:#9da7b8;
+
+    font-size:13px;
 }
+
 .selected-box{
-margin-top:15px;
-padding:13px;
-background:#1c2330;
-border-radius:10px;
-color:#a99eff;
+
+    margin-top:15px;
+
+    padding:14px;
+
+    border-radius:12px;
+
+    background:#111722;
+
+    border:
+        1px solid #273146;
+
+    color:#a99fff;
+
+    font-size:14px;
 }
-.range{
-width:100%;
+
+.selected-box b{
+
+    color:#d0caff;
 }
+
+
+/* =========================================================
+   RANGE
+========================================================= */
+
 .range-value{
-font-size:23px;
-font-weight:bold;
-color:#b8adff;
+
+    font-size:27px;
+
+    font-weight:900;
+
+    color:#b8afff;
+
+    margin-bottom:9px;
 }
-.result-title{
-font-size:35px;
-text-align:center;
+
+input[type="range"]{
+
+    width:100%;
+
+    accent-color:
+        var(--purple);
 }
-.result-text{
-text-align:center;
-color:#aeb7c7;
-line-height:1.6;
+
+
+/* =========================================================
+   CHECK BUTTON
+========================================================= */
+
+.big-button{
+
+    width:100%;
+
+    margin-top:5px;
+
+    border:0;
+
+    padding:17px;
+
+    border-radius:14px;
+
+    background:
+        linear-gradient(
+            100deg,
+            #a093ff,
+            #64d9ff
+        );
+
+    color:#080b12;
+
+    font-weight:900;
+
+    font-size:17px;
 }
-.grid{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:15px;
+
+
+/* =========================================================
+   RESULT HEADER
+========================================================= */
+
+.result-top{
+
+    text-align:center;
+
+    padding:
+        5px
+        0
+        25px;
 }
-.tip,.product,.task{
-background:#1d2532;
-border:1px solid #303b4e;
-border-radius:15px;
-padding:20px;
+
+.result-emoji{
+
+    font-size:60px;
 }
-.tip p,.product p{
-color:#adb7c7;
-line-height:1.6;
+
+.result-top h2{
+
+    margin-top:8px;
+
+    font-size:38px;
+
+    letter-spacing:-1px;
 }
-.product-icon{
-font-size:40px;
+
+.result-top p{
+
+    max-width:700px;
+
+    margin:
+        10px
+        auto
+        0;
+
+    color:var(--muted);
 }
-.product a{
-display:inline-block;
-margin-top:10px;
-background:white;
-color:#111;
-padding:10px 14px;
-border-radius:9px;
-text-decoration:none;
-font-weight:bold;
+
+
+/* =========================================================
+   SCORE
+========================================================= */
+
+.score-card{
+
+    background:#101621;
+
+    border:
+        1px solid var(--border);
+
+    padding:20px;
+
+    border-radius:16px;
+
+    margin-bottom:25px;
 }
-.task{
-display:flex;
-gap:14px;
-align-items:flex-start;
-margin-bottom:10px;
+
+.score-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:10px;
 }
-.task input{
-width:20px;
-height:20px;
-accent-color:#9588ff;
+
+.score-number{
+
+    font-size:27px;
+
+    font-weight:900;
 }
-.task.done{
-opacity:.5;
-}
-.task.done label{
-text-decoration:line-through;
-}
+
 .progress{
-height:12px;
-background:#293242;
-border-radius:20px;
-overflow:hidden;
+
+    height:12px;
+
+    background:#293346;
+
+    border-radius:999px;
+
+    overflow:hidden;
 }
+
 .progress-bar{
-height:100%;
-width:0%;
-background:linear-gradient(90deg,#9588ff,#5edbff);
-transition:.3s;
+
+    width:0%;
+
+    height:100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #8f7cff,
+            #5bdcff
+        );
+
+    transition:
+        width .4s ease;
 }
+
+
+/* =========================================================
+   RESULT GRID
+========================================================= */
+
+.result-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:15px;
+}
+
+.result-card{
+
+    background:#171e2b;
+
+    border:
+        1px solid #2c374b;
+
+    border-radius:16px;
+
+    padding:20px;
+}
+
+.result-card h3{
+
+    margin-bottom:10px;
+}
+
+.result-card p{
+
+    color:#aab4c4;
+
+    font-size:14px;
+
+    line-height:1.65;
+}
+
+.result-card ul{
+
+    padding-left:19px;
+
+    color:#aab4c4;
+}
+
+.result-card li{
+
+    margin-bottom:7px;
+}
+
+
+/* =========================================================
+   DAY PLAN
+========================================================= */
+
+.day{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:13px;
+
+    padding:17px;
+
+    margin-bottom:10px;
+
+    border:
+        1px solid #2b3547;
+
+    background:#171e2a;
+
+    border-radius:14px;
+
+    transition:.2s;
+}
+
+.day:hover{
+
+    border-color:
+        #4b5670;
+}
+
+.day input{
+
+    width:20px;
+
+    height:20px;
+
+    margin-top:3px;
+
+    accent-color:
+        var(--purple);
+}
+
+.day label{
+
+    cursor:pointer;
+
+    flex:1;
+}
+
+.day-title{
+
+    font-weight:800;
+}
+
+.day-text{
+
+    display:block;
+
+    color:#aab4c4;
+
+    font-size:14px;
+
+    margin-top:3px;
+}
+
+.day.done{
+
+    opacity:.5;
+}
+
+.day.done .day-title,
+.day.done .day-text{
+
+    text-decoration:
+        line-through;
+}
+
+
+/* =========================================================
+   HABITS
+========================================================= */
+
+.habit-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:12px;
+}
+
+.habit{
+
+    background:#151c28;
+
+    border:
+        1px solid #293448;
+
+    border-radius:14px;
+
+    padding:17px;
+}
+
+.habit-number{
+
+    font-size:28px;
+
+    font-weight:900;
+
+    color:#b3aaff;
+}
+
+.habit span{
+
+    display:block;
+
+    color:var(--muted);
+
+    font-size:13px;
+}
+
+
+/* =========================================================
+   PRODUCTS
+========================================================= */
+
+.product-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:14px;
+}
+
+.product{
+
+    background:#171e2b;
+
+    border:
+        1px solid #2c374b;
+
+    border-radius:16px;
+
+    padding:20px;
+}
+
+.product-icon{
+
+    font-size:42px;
+
+    margin-bottom:9px;
+}
+
+.product h3{
+
+    margin-bottom:7px;
+}
+
+.product p{
+
+    color:#aab4c4;
+
+    font-size:14px;
+
+    line-height:1.55;
+
+    margin-bottom:13px;
+}
+
+.product-note{
+
+    padding:9px;
+
+    background:#101621;
+
+    border-radius:9px;
+
+    font-size:12px;
+
+    color:#9fa9ba;
+}
+
+.search-product{
+
+    display:inline-block;
+
+    margin-top:12px;
+
+    background:white;
+
+    color:#111;
+
+    padding:
+        10px
+        13px;
+
+    border-radius:9px;
+
+    text-decoration:none;
+
+    font-weight:800;
+
+    font-size:13px;
+}
+
+
+/* =========================================================
+   NEED IT?
+========================================================= */
+
+.need-box{
+
+    margin-top:25px;
+
+    padding:22px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #201d2f,
+            #171b25
+        );
+
+    border:
+        1px solid #3b3557;
+
+    border-radius:16px;
+}
+
+.need-box h3{
+
+    margin-bottom:7px;
+}
+
+.need-box p{
+
+    color:#abb4c3;
+
+    font-size:14px;
+}
+
+
+/* =========================================================
+   KNOWLEDGE
+========================================================= */
+
+.knowledge-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:13px;
+}
+
+.knowledge{
+
+    padding:19px;
+
+    border:
+        1px solid var(--border);
+
+    background:#131a25;
+
+    border-radius:15px;
+
+    cursor:pointer;
+}
+
+.knowledge h3{
+
+    margin-bottom:5px;
+}
+
+.knowledge p{
+
+    color:#9faabb;
+
+    font-size:14px;
+}
+
+.knowledge-answer{
+
+    display:none;
+
+    margin-top:12px;
+
+    padding-top:12px;
+
+    border-top:
+        1px solid #2a3447;
+
+    color:#aeb7c6;
+
+    font-size:14px;
+}
+
+.knowledge.open .knowledge-answer{
+
+    display:block;
+}
+
+
+/* =========================================================
+   FAQ
+========================================================= */
+
+.faq{
+
+    border-bottom:
+        1px solid #293345;
+
+    padding:17px 0;
+
+    cursor:pointer;
+}
+
+.faq:last-child{
+
+    border-bottom:0;
+}
+
+.faq-question{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    font-weight:800;
+}
+
+.faq-answer{
+
+    display:none;
+
+    color:#aab4c3;
+
+    margin-top:9px;
+
+    font-size:14px;
+}
+
+.faq.open .faq-answer{
+
+    display:block;
+}
+
+
+/* =========================================================
+   WARNING
+========================================================= */
+
 .warning{
-background:#242018;
-border:1px solid #51482f;
-padding:18px;
-border-radius:13px;
-color:#d8c9a5;
-line-height:1.6;
+
+    margin-top:20px;
+
+    padding:18px;
+
+    border:
+        1px solid #554b31;
+
+    background:#211f19;
+
+    color:#d6c9aa;
+
+    border-radius:14px;
+
+    font-size:14px;
 }
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
 footer{
-text-align:center;
-padding:50px 20px;
-color:#697487;
+
+    max-width:1000px;
+
+    margin:auto;
+
+    padding:
+        40px
+        20px
+        60px;
+
+    text-align:center;
+
+    color:#687487;
+
+    font-size:13px;
 }
-@media(max-width:700px){
-.options,.grid{
-grid-template-columns:1fr;
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast{
+
+    position:fixed;
+
+    bottom:25px;
+
+    left:50%;
+
+    transform:
+        translate(-50%,120px);
+
+    background:#f5f5f7;
+
+    color:#101218;
+
+    padding:
+        13px
+        18px;
+
+    border-radius:12px;
+
+    font-weight:800;
+
+    z-index:5000;
+
+    opacity:0;
+
+    transition:.3s;
+
+    box-shadow:
+        0 15px 50px rgba(0,0,0,.35);
 }
-.card{padding:20px}
+
+.toast.show{
+
+    transform:
+        translate(-50%,0);
+
+    opacity:1;
 }
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:800px){
+
+    .feature-grid{
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .product-grid{
+
+        grid-template-columns:
+            1fr;
+    }
+
+    .habit-grid{
+
+        grid-template-columns:
+            1fr;
+    }
+
+}
+
+@media(max-width:650px){
+
+    .hero{
+
+        padding-top:65px;
+    }
+
+    .hero h1{
+
+        letter-spacing:-2px;
+    }
+
+    .options,
+    .result-grid,
+    .knowledge-grid{
+
+        grid-template-columns:
+            1fr;
+    }
+
+    .card{
+
+        padding:20px;
+    }
+
+    .feature-grid{
+
+        grid-template-columns:
+            1fr 1fr;
+    }
+
+    .result-top h2{
+
+        font-size:31px;
+    }
+
+}
+
 </style>
 </head>
 
+
 <body>
 
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
 <header>
+
 <div class="nav">
-<div class="logo">✨ Glow<span>Check</span></div>
-<button onclick="resetGlow()">Reset</button>
+
+<div class="logo">
+✨ Glow<span>Check</span>
 </div>
+
+<div class="nav-right">
+
+<button
+class="nav-btn"
+onclick="scrollToSection('knowledgeSection')">
+
+📚 Wissen
+
+</button>
+
+<button
+class="nav-btn"
+onclick="resetGlow()">
+
+↻ Reset
+
+</button>
+
+</div>
+
+</div>
+
 </header>
+
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
 
 <section class="hero">
 
-<div class="badge">✨ Dein persönlicher Glow-Plan</div>
+<div class="badge">
+✨ GlowCheck 2.0
+</div>
 
 <h1>
-Werde die beste Version von <span class="gradient">dir.</span>
+
+Deine beste Version.
+<br>
+
+<span class="gradient">
+Dein Plan.
+</span>
+
 </h1>
 
 <p>
-Wähle mehrere Bereiche aus und GlowCheck erstellt
-dir daraus einen persönlichen Plan.
+
+GlowCheck hilft dir dabei, deine Gewohnheiten,
+deinen Style und deine Pflege Schritt für Schritt
+zu verbessern – ohne unnötigen Hype.
+
 </p>
 
-<button class="primary" onclick="startGlow()">
-GlowCheck starten →
+<div class="hero-buttons">
+
+<button
+class="primary"
+onclick="startCheck()">
+
+Mein GlowCheck →
 </button>
 
+<button
+class="secondary"
+onclick="scrollToSection('knowledgeSection')">
+
+📚 Tipps entdecken
+
+</button>
+
+</div>
+
 </section>
+
 
 
 <div class="container">
 
-<section id="questions" class="card hidden">
 
-<div class="center">
-<h2>🧠 Dein GlowCheck</h2>
-<p style="color:#9ea8b8">
-Du kannst mehrere Bereiche gleichzeitig auswählen.
-</p>
+<!-- =====================================================
+     FEATURES
+===================================================== -->
+
+<section class="card">
+
+<div class="feature-grid">
+
+<div class="feature">
+
+<div class="feature-icon">🧠</div>
+
+<strong>Persönlich</strong>
+
+<span>Dein eigener Plan</span>
+
 </div>
+
+
+<div class="feature">
+
+<div class="feature-icon">🎯</div>
+
+<strong>Ziele</strong>
+
+<span>Mehrere gleichzeitig</span>
+
+</div>
+
+
+<div class="feature">
+
+<div class="feature-icon">📊</div>
+
+<strong>Fortschritt</strong>
+
+<span>Aufgaben abhaken</span>
+
+</div>
+
+
+<div class="feature">
+
+<div class="feature-icon">💾</div>
+
+<strong>Gespeichert</strong>
+
+<span>Direkt im Browser</span>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CHECK
+===================================================== -->
+
+<section
+id="checkSection"
+class="card hidden">
+
+<div class="section-head">
+
+<h2>🧠 Dein GlowCheck</h2>
+
+<p>
+Wähle so viele Bereiche aus, wie du möchtest.
+</p>
+
+</div>
+
+
+
+<!-- GOALS -->
 
 <div class="question">
 
-<h3>1. Was möchtest du verbessern?</h3>
+<h3>
+1. Was möchtest du verbessern?
+</h3>
+
+<div class="question-sub">
+Du kannst mehrere auswählen.
+</div>
+
 
 <div class="options">
 
-<button class="option" onclick="pickFocus(this,'Haut')">
-🧴 Haut
+
+<button
+class="option focus-option"
+onclick="toggleGoal(this,'Haut')">
+
+🧴 <b>Haut</b>
+
+<span class="small">
+Pflege & Routine
+</span>
+
 </button>
 
-<button class="option" onclick="pickFocus(this,'Haare')">
-💇 Haare
+
+<button
+class="option focus-option"
+onclick="toggleGoal(this,'Haare')">
+
+💇 <b>Haare</b>
+
+<span class="small">
+Pflege & Frisur
+</span>
+
 </button>
 
-<button class="option" onclick="pickFocus(this,'Style')">
-👕 Style
+
+<button
+class="option focus-option"
+onclick="toggleGoal(this,'Style')">
+
+👕 <b>Style</b>
+
+<span class="small">
+Outfits & Basics
+</span>
+
 </button>
 
-<button class="option" onclick="pickFocus(this,'Fitness')">
-🏃 Fitness
+
+<button
+class="option focus-option"
+onclick="toggleGoal(this,'Fitness')">
+
+🏃 <b>Fitness</b>
+
+<span class="small">
+Bewegung & Training
+</span>
+
 </button>
 
-<button class="option" onclick="pickFocus(this,'Haltung')">
-🧍 Haltung
+
+<button
+class="option focus-option"
+onclick="toggleGoal(this,'Haltung')">
+
+🧍 <b>Haltung</b>
+
+<span class="small">
+Bewegung & Alltag
+</span>
+
 </button>
 
-<button class="option" onclick="pickFocus(this,'Schlaf')">
-😴 Schlaf
+
+<button
+class="option focus-option"
+onclick="toggleGoal(this,'Schlaf')">
+
+😴 <b>Schlaf</b>
+
+<span class="small">
+Routine & Erholung
+</span>
+
+</button>
+
+
+<button
+class="option focus-option"
+onclick="toggleGoal(this,'Pflege')">
+
+🧼 <b>Pflege</b>
+
+<span class="small">
+Gepflegter Alltag
+</span>
+
+</button>
+
+
+<button
+class="option focus-option"
+onclick="toggleGoal(this,'Lächeln')">
+
+🦷 <b>Lächeln</b>
+
+<span class="small">
+Mundpflege & Gewohnheiten
+</span>
+
 </button>
 
 </div>
+
 
 <div class="selected-box">
+
 Ausgewählt:
-<b id="chosen">Noch nichts</b>
-</div>
+
+<b id="selectedGoals">
+Noch nichts
+</b>
 
 </div>
 
+</div>
+
+
+
+<!-- TIME -->
 
 <div class="question">
 
-<h3>2. Wie viel Zeit hast du pro Tag?</h3>
+<h3>
+2. Wie viel Zeit hast du?
+</h3>
 
 <div class="options">
 
-<button class="option time" onclick="pickTime(this,'5 Minuten')">
-⚡ 5 Minuten
+
+<button
+class="option time-option"
+onclick="selectTime(this,'5 Minuten')">
+
+⚡ <b>5 Minuten</b>
+
+<span class="small">
+Minimal & einfach
+</span>
+
 </button>
 
-<button class="option time" onclick="pickTime(this,'15 Minuten')">
-🔥 15 Minuten
+
+<button
+class="option time-option"
+onclick="selectTime(this,'15 Minuten')">
+
+🔥 <b>15 Minuten</b>
+
+<span class="small">
+Guter Mittelweg
+</span>
+
 </button>
 
-<button class="option time" onclick="pickTime(this,'30+ Minuten')">
-💪 30+ Minuten
+
+<button
+class="option time-option"
+onclick="selectTime(this,'30+ Minuten')">
+
+💪 <b>30+ Minuten</b>
+
+<span class="small">
+Mehr Zeit
+</span>
+
 </button>
 
 </div>
 
 </div>
 
+
+
+<!-- BUDGET -->
 
 <div class="question">
 
-<h3>3. Wie viel möchtest du ausgeben?</h3>
+<h3>
+3. Wie viel möchtest du ausgeben?
+</h3>
+
+<div class="question-sub">
+Du musst überhaupt nichts kaufen.
+</div>
 
 <div class="range-value">
-<span id="money">20</span> €
+
+<span id="budgetValue">
+20
+</span> €
+
 </div>
 
 <input
-class="range"
+id="budgetRange"
 type="range"
 min="0"
-max="100"
+max="150"
 value="20"
-oninput="changeMoney(this.value)"
->
+oninput="changeBudget(this.value)">
 
 </div>
 
 
-<button class="primary" onclick="makeResult()">
-✨ Mein Ergebnis erstellen
+
+<!-- LEVEL -->
+
+<div class="question">
+
+<h3>
+4. Wie möchtest du starten?
+</h3>
+
+<div class="options">
+
+
+<button
+class="option level-option"
+onclick="selectLevel(this,'Easy')">
+
+🌱 <b>Easy</b>
+
+<span class="small">
+Wenige Aufgaben
+</span>
+
+</button>
+
+
+<button
+class="option level-option"
+onclick="selectLevel(this,'Normal')">
+
+🔥 <b>Normal</b>
+
+<span class="small">
+Guter Fortschritt
+</span>
+
+</button>
+
+
+<button
+class="option level-option"
+onclick="selectLevel(this,'Pro')">
+
+🚀 <b>Pro</b>
+
+<span class="small">
+Mehrere Aufgaben
+</span>
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<button
+class="big-button"
+onclick="generateGlow()">
+
+✨ MEINEN GLOW-PLAN ERSTELLEN
+
 </button>
 
 </section>
 
 
-<section id="result" class="card hidden">
 
-<h2 class="result-title">
-Dein persönlicher Glow-Plan ✨
+<!-- =====================================================
+     RESULT
+===================================================== -->
+
+<section
+id="resultSection"
+class="card hidden">
+
+
+<div class="result-top">
+
+<div class="result-emoji">
+✨
+</div>
+
+<h2>
+Dein persönlicher Glow-Plan
 </h2>
 
-<p id="resultText" class="result-text"></p>
+<p id="resultDescription"></p>
 
-<hr style="border-color:#293242;margin:30px 0">
-
-
-<h2>🎯 Deine Tipps</h2>
-
-<div id="tips" class="grid"></div>
+</div>
 
 
-<br>
 
-<h2>🗓️ Deine Aufgaben</h2>
+<!-- SCORE -->
 
-<div id="tasks"></div>
+<div class="score-card">
 
+<div class="score-row">
 
-<div style="margin:25px 0">
+<div>
+Dein Fortschritt
+</div>
 
-<h3>
-Fortschritt: <span id="percent">0%</span>
-</h3>
+<div class="score-number">
+<span id="progressPercent">
+0
+</span>%
+</div>
+
+</div>
 
 <div class="progress">
-<div id="progressBar" class="progress-bar"></div>
+
+<div
+id="progressBar"
+class="progress-bar">
 </div>
 
 </div>
 
+</div>
 
-<h2>🛒 Mögliche Produkte</h2>
 
-<div id="products" class="grid"></div>
 
+<!-- SELECTED GOALS -->
+
+<div class="section-head">
+
+<h2>🎯 Deine Bereiche</h2>
+
+<p id="resultGoals"></p>
+
+</div>
+
+<div
+id="resultCards"
+class="result-grid">
+</div>
+
+
+
+<!-- HABITS -->
 
 <br>
+
+<div class="section-head">
+
+<h2>🔥 Deine Gewohnheiten</h2>
+
+<p>
+Kleine Dinge, die du regelmäßig machen kannst.
+</p>
+
+</div>
+
+<div
+id="habitGrid"
+class="habit-grid">
+</div>
+
+
+
+<!-- 7 DAY PLAN -->
+
+<br>
+
+<div class="section-head">
+
+<h2>🗓️ Deine Challenge</h2>
+
+<p>
+Hake deine Aufgaben ab und beobachte deinen Fortschritt.
+</p>
+
+</div>
+
+<div id="dayPlan"></div>
+
+
+
+<!-- PRODUCTS -->
+
+<br>
+
+<div class="section-head">
+
+<h2>🛒 Produkte & Kategorien</h2>
+
+<p>
+Nur Vorschläge – du musst nichts davon kaufen.
+</p>
+
+</div>
+
+<div
+id="productGrid"
+class="product-grid">
+</div>
+
+
+
+<div class="need-box">
+
+<h3>
+💡 Brauchst du das wirklich?
+</h3>
+
+<p>
+Bevor du etwas kaufst: Frag dich, ob du es wirklich
+brauchst. Bei vielen Dingen reicht eine einfache
+und konsequente Routine völlig aus.
+</p>
+
+</div>
+
+
 
 <div class="warning">
 
-💡 <b>GlowCheck-Tipp:</b><br><br>
+⚠️ <b>Wichtig:</b>
 
-Du brauchst nicht möglichst viele Produkte.
-Gute Gewohnheiten, Geduld und passende Basics
-sind wichtiger als ein riesiger Produkt-Schrank.
+GlowCheck gibt allgemeine Lifestyle-, Pflege-
+und Gewohnheitstipps. Die Seite ersetzt keine
+ärztliche oder professionelle Beratung.
 
 </div>
 
 </section>
 
+
+
+<!-- =====================================================
+     KNOWLEDGE
+===================================================== -->
+
+<section
+id="knowledgeSection"
+class="card">
+
+<div class="section-head">
+
+<h2>📚 GlowCheck Wissen</h2>
+
+<p>
+Tipps, die du direkt verstehen und anwenden kannst.
+</p>
+
 </div>
 
 
+<div class="knowledge-grid">
+
+
+<div
+class="knowledge"
+onclick="toggleKnowledge(this)">
+
+<h3>
+🧴 Was ist eine einfache Hautroutine?
+</h3>
+
+<p>
+Tippen zum Öffnen
+</p>
+
+<div class="knowledge-answer">
+
+Eine einfache Routine kann aus sanfter Reinigung,
+Feuchtigkeitspflege und tagsüber Sonnenschutz
+bestehen. Mehr Produkte sind nicht automatisch besser.
+
+</div>
+
+</div>
+
+
+
+<div
+class="knowledge"
+onclick="toggleKnowledge(this)">
+
+<h3>
+👕 Was macht ein Outfit besser?
+</h3>
+
+<p>
+Tippen zum Öffnen
+</p>
+
+<div class="knowledge-answer">
+
+Achte zuerst auf Passform, Sauberkeit und darauf,
+dass die Farben zusammenpassen. Teure Marken sind
+nicht notwendig.
+
+</div>
+
+</div>
+
+
+
+<div
+class="knowledge"
+onclick="toggleKnowledge(this)">
+
+<h3>
+💇 Was ist bei Haaren wichtig?
+</h3>
+
+<p>
+Tippen zum Öffnen
+</p>
+
+<div class="knowledge-answer">
+
+Haarstruktur, passende Pflege und ein Haarschnitt,
+der zu dir passt, sind wichtiger als möglichst viele
+Produkte.
+
+</div>
+
+</div>
+
+
+
+<div
+class="knowledge"
+onclick="toggleKnowledge(this)">
+
+<h3>
+🏃 Muss man jeden Tag trainieren?
+</h3>
+
+<p>
+Tippen zum Öffnen
+</p>
+
+<div class="knowledge-answer">
+
+Nein. Regelmäßige Bewegung und ausreichende Erholung
+sind sinnvoller als jeden Tag extrem zu trainieren.
+
+</div>
+
+</div>
+
+
+
+<div
+class="knowledge"
+onclick="toggleKnowledge(this)">
+
+<h3>
+😴 Warum ist Schlaf wichtig?
+</h3>
+
+<p>
+Tippen zum Öffnen
+</p>
+
+<div class="knowledge-answer">
+
+Schlaf unterstützt Erholung, Konzentration und
+allgemeines Wohlbefinden. Eine regelmäßige Routine
+kann hilfreich sein.
+
+</div>
+
+</div>
+
+
+
+<div
+class="knowledge"
+onclick="toggleKnowledge(this)">
+
+<h3>
+🧍 Was bringt gute Haltung?
+</h3>
+
+<p>
+Tippen zum Öffnen
+</p>
+
+<div class="knowledge-answer">
+
+Versuche eine entspannte, natürliche Haltung
+einzunehmen und unterbrich langes Sitzen regelmäßig
+durch Bewegung.
+
+</div>
+
+</div>
+
+
+
+<div
+class="knowledge"
+onclick="toggleKnowledge(this)">
+
+<h3>
+🦷 Was gehört zur Mundpflege?
+</h3>
+
+<p>
+Tippen zum Öffnen
+</p>
+
+<div class="knowledge-answer">
+
+Regelmäßiges Zähneputzen und Zahnarztbesuche gehören
+zu einer guten Mundpflege. Bei konkreten Problemen
+solltest du einen Zahnarzt fragen.
+
+</div>
+
+</div>
+
+
+
+<div
+class="knowledge"
+onclick="toggleKnowledge(this)">
+
+<h3>
+💰 Muss GlowUp teuer sein?
+</h3>
+
+<p>
+Tippen zum Öffnen
+</p>
+
+<div class="knowledge-answer">
+
+Nein. Viele Verbesserungen kosten gar nichts:
+Schlaf, Bewegung, Hygiene, gepflegte Kleidung,
+Routine und Selbstvertrauen sind wichtige Grundlagen.
+
+</div>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FAQ
+===================================================== -->
+
+<section class="card">
+
+<div class="section-head">
+
+<h2>❓ FAQ</h2>
+
+<p>
+Häufige Fragen zu GlowCheck.
+</p>
+
+</div>
+
+
+
+<div
+class="faq"
+onclick="toggleFAQ(this)">
+
+<div class="faq-question">
+
+<span>
+Muss ich Produkte kaufen?
+</span>
+
+<span>
+＋
+</span>
+
+</div>
+
+<div class="faq-answer">
+
+Nein. Die Produktbereiche sind nur Empfehlungen.
+Du kannst GlowCheck komplett kostenlos nutzen.
+
+</div>
+
+</div>
+
+
+
+<div
+class="faq"
+onclick="toggleFAQ(this)">
+
+<div class="faq-question">
+
+<span>
+Kann ich mehrere Ziele auswählen?
+</span>
+
+<span>
+＋
+</span>
+
+</div>
+
+<div class="faq-answer">
+
+Ja. Genau dafür ist der GlowCheck gemacht.
+Du kannst Haut, Fitness, Style, Haare und andere
+Bereiche gleichzeitig auswählen.
+
+</div>
+
+</div>
+
+
+
+<div
+class="faq"
+onclick="toggleFAQ(this)">
+
+<div class="faq-question">
+
+<span>
+Wird mein Fortschritt gespeichert?
+</span>
+
+<span>
+＋
+</span>
+
+</div>
+
+<div class="faq-answer">
+
+Ja. Dein Fortschritt wird lokal in deinem Browser
+gespeichert. GlowCheck braucht dafür kein Konto.
+
+</div>
+
+</div>
+
+
+
+<div
+class="faq"
+onclick="toggleFAQ(this)">
+
+<div class="faq-question">
+
+<span>
+Kann ich alles wieder löschen?
+</span>
+
+<span>
+＋
+</span>
+
+</div>
+
+<div class="faq-answer">
+
+Ja. Oben rechts kannst du GlowCheck zurücksetzen.
+Dabei werden die lokal gespeicherten Daten gelöscht.
+
+</div>
+
+</div>
+
+
+
+<div
+class="faq"
+onclick="toggleFAQ(this)">
+
+<div class="faq-question">
+
+<span>
+Sind die Produktpreise garantiert?
+</span>
+
+<span>
+＋
+</span>
+
+</div>
+
+<div class="faq-answer">
+
+Nein. Die Links führen zu Produktsuchen. Preise und
+Verfügbarkeit können sich jederzeit ändern.
+
+</div>
+
+</div>
+
+
+</section>
+
+
+</div>
+
+
+
 <footer>
-✨ GlowCheck<br><br>
-Allgemeine Lifestyle- und Pflege-Tipps.
+
+✨ <b>GlowCheck</b>
+
+<br><br>
+
+Build your habits. Improve your routine.
+Be yourself.
+
+<br><br>
+
+Allgemeine Lifestyle- und Pflegeinformationen.
 Keine medizinische Diagnose.
+
 </footer>
+
+
+
+<div
+id="toast"
+class="toast">
+
+Gespeichert ✓
+
+</div>
+
 
 
 <script>
 
-let focus=[];
-let time="";
-let budget=20;
-let tasks=[];
+/* =========================================================
+   GLOWCHECK DATA
+========================================================= */
+
+let glowData = {
+
+    goals: [],
+
+    time: "",
+
+    budget: 20,
+
+    level: "Normal"
+
+};
 
 
-function startGlow(){
+/* =========================================================
+   START
+========================================================= */
 
-document.getElementById("questions")
-.classList.remove("hidden");
+function startCheck(){
 
-document.getElementById("questions")
-.scrollIntoView({behavior:"smooth"});
+    const section =
+        document.getElementById("checkSection");
 
-}
+    section.classList.remove("hidden");
 
-
-function pickFocus(button,name){
-
-if(focus.includes(name)){
-
-focus=focus.filter(x=>x!==name);
-
-button.classList.remove("selected");
-
-}else{
-
-focus.push(name);
-
-button.classList.add("selected");
-
-}
-
-document.getElementById("chosen").textContent=
-focus.length ? focus.join(" • ") : "Noch nichts";
+    section.scrollIntoView({
+        behavior:"smooth"
+    });
 
 }
 
 
-function pickTime(button,value){
+/* =========================================================
+   SCROLL
+========================================================= */
 
-document.querySelectorAll(".time")
-.forEach(x=>x.classList.remove("selected"));
+function scrollToSection(id){
 
-button.classList.add("selected");
+    const element =
+        document.getElementById(id);
 
-time=value;
+    if(element){
 
-}
+        element.scrollIntoView({
+            behavior:"smooth"
+        });
 
-
-function changeMoney(value){
-
-budget=value;
-
-document.getElementById("money").textContent=value;
-
-}
-
-
-function makeResult(){
-
-if(focus.length===0){
-
-alert("Wähle mindestens einen Bereich aus.");
-
-return;
-
-}
-
-if(!time){
-
-alert("Wähle zuerst aus, wie viel Zeit du hast.");
-
-return;
-
-}
-
-document.getElementById("result")
-.classList.remove("hidden");
-
-createTips();
-
-createTasks();
-
-createProducts();
-
-document.getElementById("result")
-.scrollIntoView({behavior:"smooth"});
-
-localStorage.setItem(
-"glowData",
-JSON.stringify({
-focus:focus,
-time:time,
-budget:budget
-})
-);
+    }
 
 }
 
 
-function createTips(){
+/* =========================================================
+   GOALS
+========================================================= */
 
-let html="";
+function toggleGoal(button,goal){
+
+    const index =
+        glowData.goals.indexOf(goal);
 
 
-if(focus.includes("Haut")){
+    if(index === -1){
 
-html+=`
+        glowData.goals.push(goal);
 
-<div class="tip">
+        button.classList.add("selected");
 
-<h3>🧴 Haut</h3>
+    }else{
 
-<p>
-Halte deine Routine einfach. Reinige deine Haut
-sanft und vermeide starkes Schrubben.
-</p>
+        glowData.goals.splice(index,1);
 
-<p>
-💧 Eine passende Feuchtigkeitspflege kann die
-Hautbarriere unterstützen.
-</p>
+        button.classList.remove("selected");
 
-<p>
-☀️ Sonnenschutz ist ein wichtiger Bestandteil
-einer Hautpflege-Routine.
-</p>
+    }
 
-</div>
 
-`;
+    updateSelectedGoals();
 
 }
 
 
-if(focus.includes("Fitness")){
+/* =========================================================
+   SHOW SELECTED
+========================================================= */
 
-html+=`
+function updateSelectedGoals(){
 
-<div class="tip">
+    const element =
+        document.getElementById("selectedGoals");
 
-<h3>🏃 Fitness</h3>
 
-<p>
-Regelmäßige Bewegung ist wichtiger als extreme
-Workouts.
-</p>
+    if(glowData.goals.length === 0){
 
-<p>
-💪 Achte bei Übungen zuerst auf eine saubere
-Technik.
-</p>
+        element.textContent =
+            "Noch nichts";
 
-<p>
-😴 Erholung und Schlaf gehören genauso dazu
-wie Training.
-</p>
+        return;
 
-</div>
+    }
 
-`;
+
+    element.textContent =
+        glowData.goals.join(" • ");
 
 }
 
 
-if(focus.includes("Haare")){
+/* =========================================================
+   TIME
+========================================================= */
 
-html+=`
+function selectTime(button,value){
 
-<div class="tip">
+    document
+        .querySelectorAll(".time-option")
+        .forEach(function(item){
 
-<h3>💇 Haare</h3>
+            item.classList.remove("selected");
 
-<p>
-Finde eine Frisur, die zu deiner Haarstruktur
-und deinem Stil passt.
-</p>
+        });
 
-<p>
-🧴 Verwende Pflege passend zu deinem Haartyp.
-</p>
 
-<p>
-🔥 Sehr häufige starke Hitze kann Haare
-strapazieren.
-</p>
+    button.classList.add("selected");
 
-</div>
-
-`;
+    glowData.time = value;
 
 }
 
 
-if(focus.includes("Style")){
+/* =========================================================
+   LEVEL
+========================================================= */
 
-html+=`
+function selectLevel(button,value){
 
-<div class="tip">
+    document
+        .querySelectorAll(".level-option")
+        .forEach(function(item){
 
-<h3>👕 Style</h3>
+            item.classList.remove("selected");
 
-<p>
-Kleidung muss nicht teuer sein. Eine gute
-Passform macht einen großen Unterschied.
-</p>
+        });
 
-<p>
-🎨 Starte mit wenigen Farben, die gut
-zusammenpassen.
-</p>
 
-<p>
-👟 Saubere Schuhe und gepflegte Kleidung
-machen einen großen Unterschied.
-</p>
+    button.classList.add("selected");
 
-</div>
-
-`;
+    glowData.level = value;
 
 }
 
 
-if(focus.includes("Haltung")){
+/* =========================================================
+   BUDGET
+========================================================= */
 
-html+=`
+function changeBudget(value){
 
-<div class="tip">
+    glowData.budget =
+        Number(value);
 
-<h3>🧍 Haltung</h3>
-
-<p>
-Achte beim Sitzen und Stehen auf eine
-entspannte und natürliche Haltung.
-</p>
-
-<p>
-🚶 Regelmäßige Bewegung und Pausen vom
-Sitzen sind sinnvoll.
-</p>
-
-</div>
-
-`;
+    document
+        .getElementById("budgetValue")
+        .textContent = value;
 
 }
 
 
-if(focus.includes("Schlaf")){
+/* =========================================================
+   GENERATE
+========================================================= */
 
-html+=`
+function generateGlow(){
 
-<div class="tip">
+    if(glowData.goals.length === 0){
 
-<h3>😴 Schlaf</h3>
+        alert(
+            "Wähle mindestens einen Bereich aus."
+        );
 
-<p>
-Versuche möglichst regelmäßig zu schlafen.
-</p>
+        return;
 
-<p>
-📱 Eine handyfreie Zeit vor dem Schlafen
-kann helfen.
-</p>
-
-<p>
-🌙 Ein ruhiger und dunkler Schlafplatz kann
-die Schlafroutine unterstützen.
-</p>
-
-</div>
-
-`;
-
-}
+    }
 
 
-document.getElementById("tips").innerHTML=html;
+    if(!glowData.time){
 
-}
+        alert(
+            "Wähle aus, wie viel Zeit du hast."
+        );
 
+        return;
 
-function createTasks(){
-
-tasks=[];
-
-
-tasks.push(
-"Genug schlafen und eine möglichst regelmäßige Schlafenszeit einhalten."
-);
+    }
 
 
-if(focus.includes("Haut")){
+    saveData();
 
-tasks.push(
-"Haut sanft reinigen und deine einfache Pflegeroutine durchführen."
-);
+    createResult();
+
+    document
+        .getElementById("resultSection")
+        .classList.remove("hidden");
+
+
+    document
+        .getElementById("resultSection")
+        .scrollIntoView({
+            behavior:"smooth"
+        });
+
+
+    showToast(
+        "Dein Glow-Plan wurde erstellt ✓"
+    );
 
 }
 
 
-if(focus.includes("Fitness")){
+/* =========================================================
+   RESULT
+========================================================= */
 
-tasks.push(
-"20–30 Minuten Bewegung oder Sport machen."
-);
+function createResult(){
 
-}
-
-
-if(focus.includes("Haare")){
-
-tasks.push(
-"Deine Haare passend zu deinem Haartyp pflegen."
-);
-
-}
+    document
+        .getElementById("resultGoals")
+        .textContent =
+        glowData.goals.join(" • ");
 
 
-if(focus.includes("Style")){
-
-tasks.push(
-"Ein Outfit zusammenstellen, in dem du dich wohlfühlst."
-);
-
-}
-
-
-if(focus.includes("Haltung")){
-
-tasks.push(
-"Mehrmals am Tag bewusst auf eine entspannte Haltung achten."
-);
-
-}
+    document
+        .getElementById("resultDescription")
+        .textContent =
+        "Du hast " +
+        glowData.goals.length +
+        " Bereiche gewählt. Dein Plan ist auf " +
+        glowData.time +
+        " pro Tag und ein Budget von " +
+        glowData.budget +
+        " € abgestimmt.";
 
 
-if(focus.includes("Schlaf")){
+    createGoalCards();
 
-tasks.push(
-"Vor dem Schlafengehen eine kurze handyfreie Zeit einplanen."
-);
+    createHabits();
+
+    createDayPlan();
+
+    createProducts();
+
+    updateProgress();
 
 }
 
 
-tasks=tasks.slice(0,7);
+/* =========================================================
+   GOAL CARDS
+========================================================= */
+
+function createGoalCards(){
+
+    const container =
+        document.getElementById("resultCards");
 
 
-let html="";
+    container.innerHTML = "";
 
 
-tasks.forEach((task,index)=>{
+    const data = {
 
-let checked=
-localStorage.getItem("task"+index)==="true";
+        Haut:{
+            icon:"🧴",
+            title:"Haut",
+            text:"Halte deine Routine einfach und regelmäßig.",
+            tips:[
+                "Sanft reinigen",
+                "Feuchtigkeitspflege nach Bedarf",
+                "Tagsüber Sonnenschutz",
+                "Nicht ständig an der Haut herumdrücken"
+            ]
+        },
 
-html+=`
+        Haare:{
+            icon:"💇",
+            title:"Haare",
+            text:"Fokus auf passende Pflege und einen guten Schnitt.",
+            tips:[
+                "Pflege an deinen Haartyp anpassen",
+                "Nicht unnötig viel Hitze verwenden",
+                "Regelmäßig Haare schneiden lassen",
+                "Eine passende Frisur ausprobieren"
+            ]
+        },
 
-<div class="task ${checked?"done":""}">
+        Style:{
+            icon:"👕",
+            title:"Style",
+            text:"Guter Style muss nicht teuer sein.",
+            tips:[
+                "Auf Passform achten",
+                "Kleidung sauber halten",
+                "Farben einfach kombinieren",
+                "Mit wenigen Basics starten"
+            ]
+        },
 
-<input
-type="checkbox"
-id="task${index}"
-${checked?"checked":""}
-onchange="completeTask(${index})"
->
+        Fitness:{
+            icon:"🏃",
+            title:"Fitness",
+            text:"Regelmäßige Bewegung statt extreme Programme.",
+            tips:[
+                "Regelmäßig bewegen",
+                "Technik vor Gewicht",
+                "Pausen einplanen",
+                "Sport wählen, der Spaß macht"
+            ]
+        },
 
-<label for="task${index}">
-<b>Aufgabe ${index+1}</b><br>
-${task}
-</label>
+        Haltung:{
+            icon:"🧍",
+            title:"Haltung",
+            text:"Achte auf eine entspannte und natürliche Haltung.",
+            tips:[
+                "Langes Sitzen regelmäßig unterbrechen",
+                "Schultern entspannt halten",
+                "Mehr Bewegung im Alltag",
+                "Nicht verkrampft stehen"
+            ]
+        },
 
-</div>
+        Schlaf:{
+            icon:"😴",
+            title:"Schlaf",
+            text:"Eine gute Routine kann deinen Alltag verbessern.",
+            tips:[
+                "Möglichst regelmäßige Schlafzeiten",
+                "Vor dem Schlafen weniger Handy",
+                "Ruhige Schlafumgebung",
+                "Ausreichend Zeit zum Schlafen einplanen"
+            ]
+        },
 
-`;
+        Pflege:{
+            icon:"🧼",
+            title:"Pflege",
+            text:"Gepflegt aussehen beginnt mit einfachen Gewohnheiten.",
+            tips:[
+                "Regelmäßig duschen",
+                "Saubere Kleidung",
+                "Nägel gepflegt halten",
+                "Deodorant passend verwenden"
+            ]
+        },
 
-});
+        Lächeln:{
+            icon:"🦷",
+            title:"Lächeln",
+            text:"Mundpflege gehört zu einem gepflegten Alltag.",
+            tips:[
+                "Regelmäßig Zähne putzen",
+                "Zahnzwischenräume pflegen",
+                "Regelmäßige Zahnarztkontrollen",
+                "Bei Problemen professionelle Hilfe holen"
+            ]
+        }
+
+    };
 
 
-document.getElementById("tasks").innerHTML=html;
+    glowData.goals.forEach(function(goal){
 
-updateProgress();
+        const item =
+            data[goal];
+
+        if(!item) return;
+
+
+        let tipsHTML = "";
+
+        item.tips.forEach(function(tip){
+
+            tipsHTML +=
+                "<li>" +
+                tip +
+                "</li>";
+
+        });
+
+
+        container.innerHTML += `
+
+            <div class="result-card">
+
+                <h3>
+                    ${item.icon}
+                    ${item.title}
+                </h3>
+
+                <p>
+                    ${item.text}
+                </p>
+
+                <br>
+
+                <ul>
+                    ${tipsHTML}
+                </ul>
+
+            </div>
+
+        `;
+
+    });
 
 }
 
 
-function completeTask(index){
+/* =========================================================
+   HABITS
+========================================================= */
 
-let checkbox=
-document.getElementById("task"+index);
+function createHabits(){
 
-localStorage.setItem(
-"task"+index,
-checkbox.checked
-);
+    const container =
+        document.getElementById("habitGrid");
 
-checkbox.parentElement.classList.toggle(
-"done",
-checkbox.checked
-);
 
-updateProgress();
+    const habits = [
+
+        ["💧","Trinken","Regelmäßig trinken"],
+
+        ["🚶","Bewegen","Mehr Bewegung im Alltag"],
+
+        ["😴","Schlafen","Erholung priorisieren"],
+
+        ["🧼","Pflege","Gepflegte Basics"],
+
+        ["📱","Pause","Auch mal offline sein"],
+
+        ["🧠","Geduld","Nicht alles sofort erwarten"]
+
+    ];
+
+
+    container.innerHTML = "";
+
+
+    habits.forEach(function(habit){
+
+        container.innerHTML += `
+
+            <div class="habit">
+
+                <div class="habit-number">
+                    ${habit[0]}
+                </div>
+
+                <b>
+                    ${habit[1]}
+                </b>
+
+                <span>
+                    ${habit[2]}
+                </span>
+
+            </div>
+
+        `;
+
+    });
 
 }
 
+
+/* =========================================================
+   TASKS
+========================================================= */
+
+function getTasks(){
+
+    let tasks = [];
+
+
+    tasks.push({
+        title:"Schlaf",
+        text:"Plane genug Zeit für Schlaf und Erholung ein."
+    });
+
+
+    if(glowData.goals.includes("Haut")){
+
+        tasks.push({
+            title:"Hautroutine",
+            text:"Führe deine einfache Hautroutine durch."
+        });
+
+    }
+
+
+    if(glowData.goals.includes("Haare")){
+
+        tasks.push({
+            title:"Haare",
+            text:"Pflege deine Haare passend zu deinem Haartyp."
+        });
+
+    }
+
+
+    if(glowData.goals.includes("Style")){
+
+        tasks.push({
+            title:"Outfit",
+            text:"Stelle ein Outfit zusammen, in dem du dich wohlfühlst."
+        });
+
+    }
+
+
+    if(glowData.goals.includes("Fitness")){
+
+        tasks.push({
+            title:"Bewegung",
+            text:"Bewege dich heute mindestens 20–30 Minuten."
+        });
+
+    }
+
+
+    if(glowData.goals.includes("Haltung")){
+
+        tasks.push({
+            title:"Haltung",
+            text:"Unterbrich langes Sitzen und bewege dich zwischendurch."
+        });
+
+    }
+
+
+    if(glowData.goals.includes("Pflege")){
+
+        tasks.push({
+            title:"Pflege",
+            text:"Kümmere dich um deine persönlichen Pflege-Basics."
+        });
+
+    }
+
+
+    if(glowData.goals.includes("Lächeln")){
+
+        tasks.push({
+            title:"Mundpflege",
+            text:"Nimm dir Zeit für deine normale Mundpflege."
+        });
+
+    }
+
+
+    if(glowData.goals.includes("Schlaf")){
+
+        tasks.push({
+            title:"Handy-Pause",
+            text:"Plane vor dem Schlafen eine kurze handyfreie Zeit ein."
+        });
+
+    }
+
+
+    if(glowData.level === "Easy"){
+
+        return tasks.slice(0,5);
+
+    }
+
+
+    if(glowData.level === "Pro"){
+
+        return tasks.slice(0,10);
+
+    }
+
+
+    return tasks.slice(0,7);
+
+}
+
+
+/* =========================================================
+   DAY PLAN
+========================================================= */
+
+function createDayPlan(){
+
+    const container =
+        document.getElementById("dayPlan");
+
+
+    const tasks =
+        getTasks();
+
+
+    container.innerHTML = "";
+
+
+    tasks.forEach(function(task,index){
+
+        const saved =
+            localStorage.getItem(
+                "glowTask_" + index
+            ) === "true";
+
+
+        container.innerHTML += `
+
+            <div
+                class="day ${saved ? "done":""}"
+                id="day_${index}">
+
+                <input
+                    type="checkbox"
+                    id="check_${index}"
+                    ${saved ? "checked":""}
+                    onchange="toggleTask(${index})"
+                >
+
+                <label
+                    for="check_${index}">
+
+                    <span class="day-title">
+
+                        Aufgabe ${index+1}:
+                        ${task.title}
+
+                    </span>
+
+                    <span class="day-text">
+
+                        ${task.text}
+
+                    </span>
+
+                </label>
+
+            </div>
+
+        `;
+
+    });
+
+
+    updateProgress();
+
+}
+
+
+/* =========================================================
+   TASK TOGGLE
+========================================================= */
+
+function toggleTask(index){
+
+    const checkbox =
+        document.getElementById(
+            "check_" + index
+        );
+
+
+    localStorage.setItem(
+        "glowTask_" + index,
+        checkbox.checked
+    );
+
+
+    const row =
+        document.getElementById(
+            "day_" + index
+        );
+
+
+    row.classList.toggle(
+        "done",
+        checkbox.checked
+    );
+
+
+    updateProgress();
+
+    showToast(
+        checkbox.checked
+        ? "Aufgabe geschafft ✓"
+        : "Aufgabe wieder offen"
+    );
+
+}
+
+
+/* =========================================================
+   PROGRESS
+========================================================= */
 
 function updateProgress(){
 
-let done=0;
+    const tasks =
+        getTasks();
 
-tasks.forEach((task,index)=>{
 
-if(localStorage.getItem("task"+index)==="true"){
-done++;
+    let completed = 0;
+
+
+    tasks.forEach(function(task,index){
+
+        if(
+            localStorage.getItem(
+                "glowTask_" + index
+            ) === "true"
+        ){
+
+            completed++;
+
+        }
+
+    });
+
+
+    const percentage =
+        tasks.length
+        ? Math.round(
+            completed /
+            tasks.length *
+            100
+        )
+        : 0;
+
+
+    document
+        .getElementById("progressPercent")
+        .textContent =
+        percentage;
+
+
+    document
+        .getElementById("progressBar")
+        .style.width =
+        percentage + "%";
+
 }
 
-});
 
-let percentage=
-tasks.length ?
-Math.round(done/tasks.length*100) : 0;
-
-document.getElementById("percent")
-.textContent=percentage+"%";
-
-document.getElementById("progressBar")
-.style.width=percentage+"%";
-
-}
-
+/* =========================================================
+   PRODUCTS
+========================================================= */
 
 function createProducts(){
 
-let html="";
+    const container =
+        document.getElementById("productGrid");
 
 
-if(focus.includes("Haut")){
+    container.innerHTML = "";
 
-html+=`
 
-<div class="product">
+    const products = {
 
-<div class="product-icon">🧴</div>
 
-<h3>Hautpflege</h3>
+        Haut:{
+            icon:"🧴",
+            title:"Hautpflege-Basics",
+            text:"Sanfte Reinigung und einfache Feuchtigkeitspflege.",
+            search:"Gesichtspflege"
+        },
 
-<p>
-Sanfte Reinigung und einfache
-Feuchtigkeitspflege.
-</p>
 
-<b>Budget: bis ${budget} €</b>
+        Haare:{
+            icon:"💇",
+            title:"Haarpflege",
+            text:"Produkte passend zu deinem Haartyp.",
+            search:"Haarpflege"
+        },
 
-<br>
 
-<a
-href="https://www.google.com/search?tbm=shop&q=Hautpflege"
-target="_blank">
+        Style:{
+            icon:"👕",
+            title:"Style-Basics",
+            text:"Einfache Kleidung, die sich gut kombinieren lässt.",
+            search:"Kleidung Basics"
+        },
 
-🔎 Preise suchen
 
-</a>
+        Fitness:{
+            icon:"👟",
+            title:"Sportschuhe",
+            text:"Bequeme Schuhe passend zu deiner Sportart.",
+            search:"Sportschuhe"
+        },
 
-</div>
 
-`;
+        Pflege:{
+            icon:"🧼",
+            title:"Pflege-Basics",
+            text:"Einfache Produkte für den gepflegten Alltag.",
+            search:"Pflegeprodukte"
+        },
+
+
+        Lächeln:{
+            icon:"🦷",
+            title:"Mundpflege",
+            text:"Produkte für die normale tägliche Mundpflege.",
+            search:"Zahnpflege"
+        }
+
+    };
+
+
+    glowData.goals.forEach(function(goal){
+
+        const product =
+            products[goal];
+
+
+        if(!product) return;
+
+
+        const query =
+            encodeURIComponent(
+                product.search
+            );
+
+
+        container.innerHTML += `
+
+            <div class="product">
+
+                <div class="product-icon">
+                    ${product.icon}
+                </div>
+
+                <h3>
+                    ${product.title}
+                </h3>
+
+                <p>
+                    ${product.text}
+                </p>
+
+                <div class="product-note">
+
+                    💰 Dein Budget:
+                    bis ${glowData.budget} €
+
+                </div>
+
+                <a
+                    class="search-product"
+                    href="https://www.google.com/search?tbm=shop&q=${query}"
+                    target="_blank"
+                    rel="noopener">
+
+                    🔎 Produkte ansehen
+
+                </a>
+
+            </div>
+
+        `;
+
+    });
+
+
+    if(
+        glowData.goals.includes("Haltung") ||
+        glowData.goals.includes("Schlaf")
+    ){
+
+        container.innerHTML += `
+
+            <div class="product">
+
+                <div class="product-icon">
+                    💡
+                </div>
+
+                <h3>
+                    Kein Produkt nötig
+                </h3>
+
+                <p>
+                    Für diesen Bereich sind Gewohnheiten
+                    oft wichtiger als Produkte.
+                </p>
+
+                <div class="product-note">
+
+                    ⭐ Erst die Routine testen.
+
+                </div>
+
+            </div>
+
+        `;
+
+    }
 
 }
 
 
-if(focus.includes("Fitness")){
+/* =========================================================
+   KNOWLEDGE
+========================================================= */
 
-html+=`
+function toggleKnowledge(element){
 
-<div class="product">
-
-<div class="product-icon">👟</div>
-
-<h3>Sportschuhe</h3>
-
-<p>
-Bequeme Schuhe können Sport angenehmer machen.
-</p>
-
-<b>Budget: bis ${budget} €</b>
-
-<br>
-
-<a
-href="https://www.google.com/search?tbm=shop&q=Sportschuhe"
-target="_blank">
-
-🔎 Preise suchen
-
-</a>
-
-</div>
-
-`;
+    element.classList.toggle("open");
 
 }
 
 
-if(focus.includes("Haare")){
+/* =========================================================
+   FAQ
+========================================================= */
 
-html+=`
+function toggleFAQ(element){
 
-<div class="product">
-
-<div class="product-icon">✨</div>
-
-<h3>Haarpflege</h3>
-
-<p>
-Pflegeprodukte passend zu deinem Haartyp.
-</p>
-
-<b>Budget: bis ${budget} €</b>
-
-<br>
-
-<a
-href="https://www.google.com/search?tbm=shop&q=Haarpflege"
-target="_blank">
-
-🔎 Preise suchen
-
-</a>
-
-</div>
-
-`;
+    element.classList.toggle("open");
 
 }
 
 
-if(focus.includes("Style")){
+/* =========================================================
+   SAVE
+========================================================= */
 
-html+=`
+function saveData(){
 
-<div class="product">
-
-<div class="product-icon">👕</div>
-
-<h3>Style-Basics</h3>
-
-<p>
-Einfache Kleidungsstücke, die sich gut
-kombinieren lassen.
-</p>
-
-<b>Budget: bis ${budget} €</b>
-
-<br>
-
-<a
-href="https://www.google.com/search?tbm=shop&q=Basics+Kleidung"
-target="_blank">
-
-🔎 Preise suchen
-
-</a>
-
-</div>
-
-`;
+    localStorage.setItem(
+        "glowCheckData",
+        JSON.stringify(glowData)
+    );
 
 }
 
 
-document.getElementById("products").innerHTML=html;
+/* =========================================================
+   LOAD
+========================================================= */
+
+function loadData(){
+
+    const saved =
+        localStorage.getItem(
+            "glowCheckData"
+        );
+
+
+    if(!saved) return;
+
+
+    try{
+
+        const data =
+            JSON.parse(saved);
+
+
+        if(data.goals){
+
+            glowData.goals =
+                data.goals;
+
+        }
+
+
+        if(data.time){
+
+            glowData.time =
+                data.time;
+
+        }
+
+
+        if(data.budget !== undefined){
+
+            glowData.budget =
+                data.budget;
+
+        }
+
+
+        if(data.level){
+
+            glowData.level =
+                data.level;
+
+        }
+
+
+        document
+            .getElementById("budgetRange")
+            .value =
+            glowData.budget;
+
+
+        document
+            .getElementById("budgetValue")
+            .textContent =
+            glowData.budget;
+
+
+        updateSelectedGoals();
+
+
+        document
+            .querySelectorAll(".focus-option")
+            .forEach(function(button){
+
+                const text =
+                    button.innerText;
+
+
+                glowData.goals.forEach(function(goal){
+
+                    if(
+                        text.includes(goal)
+                    ){
+
+                        button.classList.add(
+                            "selected"
+                        );
+
+                    }
+
+                });
+
+            });
+
+
+        if(glowData.time){
+
+            document
+                .querySelectorAll(".time-option")
+                .forEach(function(button){
+
+                    if(
+                        button.innerText
+                        .includes(
+                            glowData.time
+                        )
+                    ){
+
+                        button.classList.add(
+                            "selected"
+                        );
+
+                    }
+
+                });
+
+        }
+
+
+        if(glowData.level){
+
+            document
+                .querySelectorAll(".level-option")
+                .forEach(function(button){
+
+                    if(
+                        button.innerText
+                        .includes(
+                            glowData.level
+                        )
+                    ){
+
+                        button.classList.add(
+                            "selected"
+                        );
+
+                    }
+
+                });
+
+        }
+
+
+    }catch(error){
+
+        console.log(
+            "Keine gespeicherten Daten."
+        );
+
+    }
 
 }
 
+
+/* =========================================================
+   RESET
+========================================================= */
 
 function resetGlow(){
 
-if(confirm("Alles zurücksetzen?")){
+    const answer =
+        confirm(
+            "Willst du deinen GlowCheck wirklich komplett zurücksetzen?"
+        );
 
-localStorage.clear();
 
-location.reload();
+    if(!answer) return;
+
+
+    localStorage.clear();
+
+    location.reload();
+
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+function showToast(message){
+
+    const toast =
+        document.getElementById("toast");
+
+
+    toast.textContent =
+        message;
+
+
+    toast.classList.add("show");
+
+
+    setTimeout(function(){
+
+        toast.classList.remove("show");
+
+    },2200);
 
 }
 
-}
 
+/* =========================================================
+   INIT
+========================================================= */
 
-/* Gespeicherte Auswahl laden */
-
-let saved=
-localStorage.getItem("glowData");
-
-if(saved){
-
-try{
-
-let data=JSON.parse(saved);
-
-focus=data.focus||[];
-time=data.time||"";
-budget=data.budget||20;
-
-}catch(e){}
-
-}
+loadData();
 
 </script>
 
