@@ -387,6 +387,9 @@ letter-spacing:-3px;
 padding:17px;
 }
 }
+
+/* GlowCheck Erweiterungen */
+.profileGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.profileGrid input,.profileGrid select{width:100%;padding:11px;background:#090d15;color:white;border:1px solid var(--line);border-radius:9px;margin-top:6px}.choiceRow{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}.choiceRow button.active{background:#392f60;border-color:#aa9cff}.outfitCard{min-height:180px}.lookParts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-size:18px}.sneakerPick{border-left:3px solid var(--blue);padding-left:12px}.exercise{display:flex;justify-content:space-between;gap:10px;align-items:center}.exercise small{color:var(--muted)}@media(max-width:750px){.profileGrid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.profileGrid{grid-template-columns:1fr}}
 </style>
 </head>
 
@@ -915,6 +918,42 @@ onclick="outfit()">
 </section>
 
 
+
+
+<section id="profile" class="section">
+<div class="head"><div><h2>🧍 Mein Profil</h2><p class="muted">Diese Angaben werden nur auf deinem Gerät gespeichert und helfen GlowCheck, Tipps passender zu machen.</p></div></div>
+<div class="profileGrid">
+<div class="box"><b>🎂 Alter</b><input id="pAge" type="number" min="10" max="99" placeholder="z.B. 14"></div>
+<div class="box"><b>📏 Größe (cm)</b><input id="pHeight" type="number" min="100" max="230" placeholder="z.B. 170"></div>
+<div class="box"><b>⚖️ Gewicht (kg)</b><input id="pWeight" type="number" min="25" max="250" step="0.1" placeholder="z.B. 60"></div>
+<div class="box"><b>🧑 Profil</b><select id="pGender"><option value="">Nicht angeben</option><option value="junge">Junge</option><option value="maedchen">Mädchen</option><option value="divers">Divers</option></select></div>
+</div>
+<div class="box" style="margin-top:12px"><b>💡 Wichtig:</b> Gewicht und Größe werden hier nicht benutzt, um dich als „gut“ oder „schlecht“ zu bewerten. Besonders im Wachstum sind Körper sehr unterschiedlich. GlowCheck gibt deshalb Gewohnheits-, Style- und Trainingshinweise statt Abnehmziele.</div>
+<button class="btn primary" style="margin-top:12px" onclick="saveProfile()">💾 Profil speichern</button>
+<div id="profileTips" style="margin-top:12px"></div>
+</section>
+
+<section id="outfits" class="section">
+<div class="head"><div><h2>👕 Mega Outfit Builder</h2><p class="muted">Wähle Teile oder lass GlowCheck einen kompletten Look bauen.</p></div><button class="btn primary" onclick="generateLook()">🎲 Kompletten Look</button></div>
+<div class="grid g3">
+<div class="box"><b>👖 Hose</b><select id="pants" onchange="updateLook()" style="width:100%;margin-top:8px;padding:10px;background:#090d15;color:white;border:1px solid var(--line);border-radius:9px"></select></div>
+<div class="box"><b>👕 Oberteil</b><select id="shirt" onchange="updateLook()" style="width:100%;margin-top:8px;padding:10px;background:#090d15;color:white;border:1px solid var(--line);border-radius:9px"></select></div>
+<div class="box"><b>👟 Sneaker</b><select id="shoe" onchange="updateLook()" style="width:100%;margin-top:8px;padding:10px;background:#090d15;color:white;border:1px solid var(--line);border-radius:9px"></select></div>
+</div>
+<div class="box outfitCard" style="margin-top:12px;text-align:center"><div id="lookEmoji" style="font-size:52px">👕👖👟</div><h3 id="lookTitle">Dein Look</h3><div id="lookParts" class="lookParts"></div><p id="shoeTip" class="sneakerPick muted">👟 Sneaker-Tipp erscheint hier.</p><div id="fitTip" class="tag">Fit-Tipp</div></div>
+</section>
+
+<section id="gym" class="section">
+<div class="head"><div><h2>🏋️ Gym & Kraft</h2><p class="muted">Trainiere Technik und Fortschritt – nicht Ego-Gewichte.</p></div></div>
+<div class="grid g3">
+<div class="box"><b>🎚️ Level</b><select id="gymLevel" onchange="S.gymLevel=this.value;save();renderGym()" style="width:100%;margin-top:8px;padding:10px;background:#090d15;color:white;border:1px solid var(--line);border-radius:9px"><option>Anfänger</option><option>Fortgeschritten</option></select></div>
+<div class="box"><b>🏋️ Bankdrücken – Trainingsgewicht</b><input id="benchWeight" type="number" min="0" max="300" step="0.5" placeholder="kg" style="width:100%;margin-top:8px;padding:10px;background:#090d15;color:white;border:1px solid var(--line);border-radius:9px"><button class="btn" style="margin-top:8px" onclick="saveBench()">Speichern</button></div>
+<div class="box"><b>🔁 Wiederholungen</b><select id="benchReps" style="width:100%;margin-top:8px;padding:10px;background:#090d15;color:white;border:1px solid var(--line);border-radius:9px"><option>8</option><option>10</option><option>12</option></select></div>
+</div>
+<div class="box" style="margin-top:12px"><b>⚠️ Sicherheit:</b> Kein Maximaltest allein. Gerade im Wachstum sind saubere Technik, passende Gewichte, Aufwärmen und Aufsicht wichtiger als eine möglichst hohe Zahl. Wenn du neu bist, lass dir Übungen von einer qualifizierten Person zeigen.</div>
+<h3 style="margin-top:18px">🔥 Dein Übungsplan</h3><div id="exerciseList" class="grid g2"></div>
+<div id="gymTips" style="margin-top:12px"></div>
+</section>
 
 <section id="shop" class="section">
 
@@ -2673,6 +2712,25 @@ document.getElementById("modal")
 
 
 
+
+
+const PANTS=[
+["black-skinny","Schwarze Skinny Jeans","🖤👖","clean"],["black-baggy","Schwarze Baggy Jeans","🖤👖","street"],["blue-baggy","Blaue Baggy Jeans","💙👖","casual"],["cargo","Cargo Pants","🫒👖","street"],["beige","Beige Chino","🤎👖","smart"],["shorts","Schwarze Shorts","🖤🩳","summer"],["grey","Graue Wide-Leg Hose","🩶👖","minimal"]];
+const SHIRTS=[["white","Weißes Basic T-Shirt","🤍👕"],["black","Schwarzes Basic T-Shirt","🖤👕"],["nike-white","Nike T-Shirt weiß","🤍👕"],["nike-black","Nike T-Shirt schwarz","🖤👕"],["oversized","Oversized T-Shirt","👕✨"],["hoodie","Oversized Hoodie","🧥"],["polo","Polo","👔"]];
+const SHOES=[["white","Weiße Sneaker","🤍👟",["black-skinny","blue-baggy","beige","grey"]],["black","Schwarze Sneaker","🖤👟",["black-baggy","cargo","black-skinny"]],["retro","Retro Sneaker","👟✨",["blue-baggy","beige","grey"]],["high","High-Top Sneaker","🥾👟",["black-baggy","cargo","shorts"]],["running","Clean Running Sneaker","🏃👟",["grey","shorts","blue-baggy"]]];
+const EXERCISES=[
+["Goblet Squat","3×8–12","Knie kontrolliert führen, Rücken neutral."],["Liegestütze","3×6–12","Körper stabil halten und kontrolliert absenken."],["Rudern am Kabel/Band","3×8–12","Schulterblätter kontrolliert nach hinten bewegen."],["Ausfallschritte","2×8 je Seite","Langsam und stabil arbeiten."],["Latziehen","3×8–12","Nicht ruckartig ziehen; Bewegung kontrollieren."],["Schulterdrücken leicht","2×8–12","Nur mit sauberer Technik und passendem Gewicht."],["Plank","2×20–40 Sek.","Rumpf anspannen und ruhig atmen."]];
+
+S.profile=S.profile||{}; S.gymLevel=S.gymLevel||"Anfänger"; S.bench=S.bench||0;
+function fillSelect(id,data){const e=document.getElementById(id);if(!e)return;e.innerHTML=data.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join("");}
+function initExtras(){fillSelect("pants",PANTS);fillSelect("shirt",SHIRTS);fillSelect("shoe",SHOES);const p=S.profile||{};["pAge","pHeight","pWeight"].forEach(id=>{if(document.getElementById(id))document.getElementById(id).value=p[id.slice(1).toLowerCase()]||""});if(document.getElementById("pGender"))document.getElementById("pGender").value=p.gender||"";document.getElementById("gymLevel").value=S.gymLevel||"Anfänger";if(S.bench)document.getElementById("benchWeight").value=S.bench;updateLook();renderGym();profileTips();}
+function saveProfile(){S.profile={age:document.getElementById("pAge").value,height:document.getElementById("pHeight").value,weight:document.getElementById("pWeight").value,gender:document.getElementById("pGender").value};save();profileTips();toast("💾 Profil gespeichert");}
+function profileTips(){const p=S.profile||{};let tips=[];if(p.age&&+p.age<18)tips.push("🌱 Du bist noch im Wachstum: keine Crash-Diäten oder aggressiven Abnehmziele.");if(p.weight)tips.push("💪 Nutze dein Gewicht als persönliche Info, nicht als Bewertung. Fortschritt kann auch mehr Kraft, bessere Ausdauer und gute Gewohnheiten bedeuten.");if(p.height)tips.push("👕 Für Kleidung ist Körperform und Passform wichtiger als eine einzelne Zahl. Probier verschiedene Schnitte.");if(p.gender)tips.push("✨ Dein Profil beeinflusst hier vor allem Style-/Alltagstipps. Übungen sind nicht automatisch an ein Geschlecht gebunden.");document.getElementById("profileTips").innerHTML=tips.map(x=>`<div class="box">${x}</div>`).join("");}
+function updateLook(){const pa=PANTS.find(x=>x[0]===document.getElementById("pants")?.value)||PANTS[0],sh=SHIRTS.find(x=>x[0]===document.getElementById("shirt")?.value)||SHIRTS[0],so=SHOES.find(x=>x[0]===document.getElementById("shoe")?.value)||SHOES[0];document.getElementById("lookEmoji").textContent=sh[2]+pa[2]+so[2];document.getElementById("lookTitle").textContent=pa[3]==="street"?"Street Look":pa[3]==="smart"?"Smart Casual":pa[3]==="summer"?"Summer Look":"Clean Casual";document.getElementById("lookParts").innerHTML=[sh[1],pa[1],so[1]].map(x=>`<span class="tag">${x}</span>`).join("");const match=so[3].includes(pa[0]);document.getElementById("shoeTip").textContent=match?`👟 ${so[1]} passt sehr gut zu ${pa[1]}.`:`👟 ${so[1]} ist ein neutraler Kontrast zu ${pa[1]}.`;document.getElementById("fitTip").textContent=pa[0].includes("baggy")?"Baggy: oben etwas cleaner oder bewusst oversized kombinieren.":pa[0]==="black-skinny"?"Skinny: etwas mehr Volumen oben kann den Look ausbalancieren.":"Fit-Tipp: Schultern und Hosenlänge checken.";}
+function generateLook(){const p=PANTS[Math.floor(Math.random()*PANTS.length)],sh=SHIRTS[Math.floor(Math.random()*SHIRTS.length)],choices=SHOES.filter(x=>x[3].includes(p[0])),so=(choices.length?choices:SHOES)[Math.floor(Math.random()*(choices.length?choices.length:SHOES.length))];document.getElementById("pants").value=p[0];document.getElementById("shirt").value=sh[0];document.getElementById("shoe").value=so[0];updateLook();S.xp+=5;save();renderDash();toast("👕 Neuer Look +5 XP");}
+function saveBench(){const v=+document.getElementById("benchWeight").value||0;S.bench=v;S.xp+=5;save();renderGym();renderDash();toast("💪 Trainingsgewicht gespeichert");}
+function renderGym(){document.getElementById("exerciseList").innerHTML=EXERCISES.map(x=>`<div class="box exercise"><div><b>${x[0]}</b><br><small>${x[2]}</small></div><span class="tag">${x[1]}</span></div>`).join("");let tips=["🔥 5–10 Minuten aufwärmen.","📈 Wenn die Technik sauber bleibt, langsam steigern.","😴 Erholungstage gehören zum Training.","🤝 Bei neuen Übungen eine qualifizierte Person um Technik-Feedback bitten."];if(S.gymLevel==="Anfänger")tips.push("🌱 Als Anfänger zuerst einfache Bewegungen lernen und nicht bis zum völligen Versagen trainieren.");else tips.push("📊 Fortschritt über Wiederholungen, Technik und regelmäßiges Training beobachten.");if(S.bench)tips.unshift(`🏋️ Gespeichertes Bankdrück-Trainingsgewicht: ${S.bench} kg`);document.getElementById("gymTips").innerHTML=tips.map(x=>`<div class="box" style="margin-top:7px">${x}</div>`).join("");}
+
 function renderAll(){
 
 renderGoals();
@@ -2729,6 +2787,7 @@ load();
 
 renderAll();
 
+initExtras();
 routine(
 document.querySelector(".tabs button"),
 "morning"
@@ -2738,4 +2797,3 @@ document.querySelector(".tabs button"),
 
 </body>
 </html>
- 
