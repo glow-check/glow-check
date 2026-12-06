@@ -3,2796 +3,634 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GlowCheck ✨</title>
+<title>BLACKVAULT // LIVE NETWORK</title>
 
 <style>
-*{box-sizing:border-box}
-
-:root{
---bg:#070811;
---card:#121522;
---card2:#191d2d;
---line:#2b3043;
---text:#f7f7ff;
---muted:#9ca5ba;
---purple:#9d7cff;
---blue:#63ddff;
---green:#63e6a0;
---red:#ff7185;
+* {
+    box-sizing: border-box;
 }
 
-body{
-margin:0;
-background:
-radial-gradient(circle at 50% -10%,#30205a,transparent 35%),
-var(--bg);
-color:var(--text);
-font-family:Arial,Helvetica,sans-serif;
-line-height:1.5;
+body {
+    margin: 0;
+    background: #070a0d;
+    color: #d7e0e8;
+    font-family: Consolas, monospace;
+    overflow-x: hidden;
 }
 
-button,input,select{font:inherit}
-button{cursor:pointer}
-
-.nav{
-position:sticky;
-top:0;
-z-index:10;
-background:#070811dd;
-backdrop-filter:blur(15px);
-border-bottom:1px solid #ffffff14;
+header {
+    height: 75px;
+    border-bottom: 1px solid #26333b;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    background: #0b1116;
 }
 
-.navin{
-max-width:1150px;
-margin:auto;
-padding:12px 18px;
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:10px;
+.logo {
+    font-size: 24px;
+    letter-spacing: 5px;
+    color: #b7d8e8;
+    font-weight: bold;
 }
 
-.logo{
-font-size:25px;
-font-weight:900;
+.logo span {
+    color: #24d6a0;
 }
 
-.logo span,.grad{
-background:linear-gradient(90deg,var(--purple),#ef7dff,var(--blue));
--webkit-background-clip:text;
-color:transparent;
+.live {
+    color: #24d6a0;
+    font-size: 13px;
 }
 
-.navlinks{
-display:flex;
-gap:6px;
-flex-wrap:wrap;
+.live::before {
+    content: "● ";
+    animation: blink 1s infinite;
 }
 
-.btn,.nav button,.chip{
-border:1px solid var(--line);
-background:var(--card2);
-color:white;
-border-radius:11px;
-padding:10px 13px;
+@keyframes blink {
+    50% { opacity: 0.2; }
 }
 
-.primary{
-background:linear-gradient(90deg,#ae99ff,#64ddff);
-color:#070811;
-border:0;
-font-weight:900;
+.container {
+    padding: 25px;
+    max-width: 1600px;
+    margin: auto;
 }
 
-.wrap{
-max-width:1150px;
-margin:auto;
-padding:18px;
+.topbar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
 }
 
-.hero{
-text-align:center;
-padding:70px 18px 45px;
+.card {
+    background: #0d151b;
+    border: 1px solid #263842;
+    padding: 18px;
+    min-height: 100px;
 }
 
-.hero h1{
-font-size:clamp(48px,8vw,88px);
-line-height:.95;
-letter-spacing:-5px;
-margin:18px 0;
+.card small {
+    color: #718692;
+    letter-spacing: 2px;
 }
 
-.hero p{
-max-width:760px;
-margin:auto;
-color:var(--muted);
-font-size:18px;
+.number {
+    font-size: 29px;
+    margin-top: 12px;
+    color: #d5edf5;
 }
 
-.actions{
-display:flex;
-justify-content:center;
-gap:8px;
-flex-wrap:wrap;
-margin-top:22px;
+.green {
+    color: #24d6a0;
 }
 
-.section{
-background:linear-gradient(145deg,#151a29,#0d111b);
-border:1px solid var(--line);
-border-radius:20px;
-padding:22px;
-margin:16px 0;
-box-shadow:0 20px 60px #0005;
+.red {
+    color: #ff6262;
 }
 
-.head{
-display:flex;
-justify-content:space-between;
-align-items:end;
-gap:10px;
-margin-bottom:15px;
+.main {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
 }
 
-.head h2{
-margin:0;
-font-size:28px;
+.panel {
+    background: #0c1319;
+    border: 1px solid #263842;
+    margin-bottom: 20px;
 }
 
-.muted{color:var(--muted)}
-.small{font-size:13px}
-
-.grid{
-display:grid;
-gap:11px;
+.panel-title {
+    padding: 15px;
+    border-bottom: 1px solid #263842;
+    display: flex;
+    justify-content: space-between;
+    color: #a9c5d3;
+    letter-spacing: 2px;
+    font-size: 13px;
 }
 
-.g2{grid-template-columns:repeat(2,1fr)}
-.g3{grid-template-columns:repeat(3,1fr)}
-.g4{grid-template-columns:repeat(4,1fr)}
-
-.box{
-background:var(--card);
-border:1px solid var(--line);
-border-radius:15px;
-padding:16px;
+.orders {
+    min-height: 500px;
 }
 
-.goal{
-width:100%;
-text-align:left;
-color:white;
-background:var(--card);
-border:1px solid var(--line);
-border-radius:15px;
-padding:16px;
+.order {
+    padding: 15px;
+    border-bottom: 1px solid #1c2a32;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 100px;
+    gap: 10px;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.2s;
 }
 
-.goal.sel{
-border-color:#b29dff;
-background:#352b59;
-box-shadow:0 0 0 2px #9d7cff22;
+.order:hover {
+    background: #14232b;
 }
 
-.goal i{
-font-style:normal;
-font-size:29px;
-display:block;
+.order-name {
+    color: #dceaf0;
+    font-size: 14px;
 }
 
-.goal small{
-display:block;
-color:var(--muted);
-margin-top:4px;
+.order-id {
+    color: #647d89;
+    font-size: 11px;
+    margin-top: 5px;
 }
 
-.stats strong{
-display:block;
-font-size:30px;
+.order-price {
+    color: #24d6a0;
+    font-size: 14px;
 }
 
-.stats span{
-font-size:12px;
-color:var(--muted);
+.status {
+    font-size: 11px;
+    text-align: center;
+    padding: 7px;
+    border: 1px solid;
 }
 
-.bar{
-height:11px;
-background:#293043;
-border-radius:99px;
-overflow:hidden;
+.pending {
+    color: #e8bd65;
+    border-color: #8d7138;
 }
 
-.bar i{
-display:block;
-height:100%;
-background:linear-gradient(90deg,var(--purple),var(--blue));
-width:0;
+.accepted {
+    color: #24d6a0;
+    border-color: #24d6a0;
 }
 
-.task{
-display:flex;
-gap:10px;
-padding:13px;
-background:var(--card);
-border:1px solid var(--line);
-border-radius:12px;
-margin:7px 0;
+.expired {
+    color: #ff6262;
+    border-color: #ff6262;
 }
 
-.task input{
-width:20px;
-height:20px;
-accent-color:var(--purple);
+.timer {
+    color: #e8bd65;
+    font-size: 11px;
+    margin-top: 5px;
 }
 
-.task.done{
-opacity:.45;
+.map {
+    height: 270px;
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(rgba(31,67,78,.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(31,67,78,.15) 1px, transparent 1px),
+        #091116;
+    background-size: 30px 30px;
 }
 
-.task.done b{
-text-decoration:line-through;
+.map::after {
+    content: "GLOBAL NETWORK SIMULATION";
+    position: absolute;
+    bottom: 12px;
+    left: 15px;
+    color: #47616d;
+    font-size: 10px;
+    letter-spacing: 2px;
 }
 
-.search{
-width:100%;
-padding:13px;
-background:#090d15;
-border:1px solid var(--line);
-border-radius:11px;
-color:white;
-outline:none;
+.node {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    background: #24d6a0;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #24d6a0;
+    animation: pulse 2s infinite;
 }
 
-.tag{
-display:inline-block;
-background:#292242;
-color:#d8d0ff;
-padding:4px 9px;
-border-radius:99px;
-font-size:11px;
-margin:3px;
+@keyframes pulse {
+    50% { opacity: .3; }
 }
 
-.product{
-display:flex;
-flex-direction:column;
+.log {
+    height: 190px;
+    overflow-y: auto;
+    padding: 12px;
+    font-size: 11px;
+    color: #8da6b1;
 }
 
-.product .price{
-font-size:23px;
-font-weight:900;
+.log div {
+    margin-bottom: 9px;
 }
 
-.product a{
-margin-top:auto;
-background:white;
-color:#111;
-padding:9px;
-border-radius:9px;
-text-align:center;
-font-weight:900;
-text-decoration:none;
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.8);
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
 }
 
-.tabs{
-display:flex;
-gap:6px;
-overflow:auto;
-margin-bottom:12px;
+.modal-content {
+    width: 420px;
+    max-width: 90%;
+    background: #0d171e;
+    border: 1px solid #24d6a0;
+    padding: 25px;
+    box-shadow: 0 0 40px #000;
 }
 
-.tabs button.active{
-background:#392f60;
-border-color:#aa9cff;
+.modal h2 {
+    color: #24d6a0;
+    font-size: 19px;
 }
 
-.modal{
-position:fixed;
-inset:0;
-background:#000c;
-display:flex;
-align-items:center;
-justify-content:center;
-padding:18px;
-z-index:30;
+.modal p {
+    color: #9db1ba;
+    font-size: 13px;
+    line-height: 1.8;
 }
 
-.modal>div{
-max-width:620px;
-width:100%;
-max-height:85vh;
-overflow:auto;
-background:#121725;
-border:1px solid var(--line);
-border-radius:20px;
-padding:22px;
+button {
+    background: #123b32;
+    border: 1px solid #24d6a0;
+    color: #24d6a0;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-family: inherit;
+    margin-top: 12px;
 }
 
-.hidden{display:none!important}
-
-.close{
-float:right;
+button:hover {
+    background: #1b5948;
 }
 
-.toast{
-position:fixed;
-bottom:22px;
-left:50%;
-transform:translate(-50%,130px);
-background:white;
-color:#111;
-padding:11px 16px;
-border-radius:10px;
-font-weight:900;
-transition:.25s;
-z-index:40;
+.close {
+    background: #252b30;
+    border-color: #64727a;
+    color: white;
+    margin-left: 8px;
 }
 
-.toast.show{
-transform:translate(-50%,0);
+footer {
+    color: #455761;
+    font-size: 10px;
+    text-align: center;
+    padding: 25px;
 }
 
-.circle{
-width:125px;
-height:125px;
-border-radius:50%;
-margin:auto;
-display:grid;
-place-items:center;
-background:conic-gradient(
-var(--purple) var(--score),
-#293043 0
-);
-}
+@media(max-width: 850px) {
+    .main {
+        grid-template-columns: 1fr;
+    }
 
-.circle div{
-width:95px;
-height:95px;
-border-radius:50%;
-background:#111621;
-display:grid;
-place-items:center;
-font-size:30px;
-font-weight:900;
+    .topbar {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
-
-footer{
-text-align:center;
-color:#68728a;
-padding:35px;
-}
-
-@media(max-width:750px){
-.g3,.g4{
-grid-template-columns:repeat(2,1fr);
-}
-
-.navlinks button:nth-child(n+4){
-display:none;
-}
-}
-
-@media(max-width:520px){
-.g2,.g3,.g4{
-grid-template-columns:1fr;
-}
-
-.hero h1{
-letter-spacing:-3px;
-}
-
-.section{
-padding:17px;
-}
-}
-
-/* GlowCheck Erweiterungen */
-.profileGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.profileGrid input,.profileGrid select{width:100%;padding:11px;background:#090d15;color:white;border:1px solid var(--line);border-radius:9px;margin-top:6px}.choiceRow{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}.choiceRow button.active{background:#392f60;border-color:#aa9cff}.outfitCard{min-height:180px}.lookParts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-size:18px}.sneakerPick{border-left:3px solid var(--blue);padding-left:12px}.exercise{display:flex;justify-content:space-between;gap:10px;align-items:center}.exercise small{color:var(--muted)}@media(max-width:750px){.profileGrid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.profileGrid{grid-template-columns:1fr}}
 </style>
 </head>
 
 <body>
 
-<div class="nav">
-<div class="navin">
-
-<div class="logo">
-✨ Glow<span>Check</span>
-</div>
-
-<div class="navlinks">
-<button onclick="go('dash')">📊</button>
-<button onclick="go('daily')">✅</button>
-<button onclick="go('shop')">🛒</button>
-<button onclick="go('academy')">📚</button>
-<button onclick="settings()">⚙️</button>
-</div>
-
-</div>
-</div>
-
-
-<header class="hero">
-
-<div class="tag">
-✨ KOSTENLOS • PERSONALISIERT • OHNE ANMELDUNG
-</div>
-
-<h1>
-Dein <span class="grad">Glow.</span><br>
-Dein Plan.
-</h1>
-
-<p>
-GlowCheck hilft dir dabei, Pflege, Fitness, Style,
-Schlaf, Hygiene, Ernährung, Routinen und
-Selbstvertrauen Schritt für Schritt zu verbessern.
-</p>
-
-<div class="actions">
-
-<button class="btn primary" onclick="go('setup')">
-🚀 Jetzt starten
-</button>
-
-<button class="btn" onclick="go('academy')">
-📚 Academy
-</button>
-
-</div>
-
+<header>
+    <div class="logo">BLACK<span>VAULT</span></div>
+    <div class="live">LIVE SIMULATION</div>
+    <div id="clock">00:00:00</div>
 </header>
 
+<div class="container">
 
-<main class="wrap">
+    <div class="topbar">
+        <div class="card">
+            <small>ACTIVE CONTRACTS</small>
+            <div class="number" id="active">0</div>
+        </div>
 
+        <div class="card">
+            <small>ACCEPTED CONTRACTS</small>
+            <div class="number green" id="accepted">0</div>
+        </div>
 
-<section id="setup" class="section">
+        <div class="card">
+            <small>EXPIRED CONTRACTS</small>
+            <div class="number red" id="expired">0</div>
+        </div>
 
-<div class="head">
+        <div class="card">
+            <small>NETWORK STATUS</small>
+            <div class="number green">ONLINE</div>
+        </div>
+    </div>
 
-<div>
+    <div class="main">
 
-<h2>🎯 Was möchtest du verbessern?</h2>
+        <div class="panel orders">
+            <div class="panel-title">
+                <span>INCOMING CONTRACTS</span>
+                <span class="green">AUTO UPDATE</span>
+            </div>
 
-<p class="muted">
-Du kannst mehrere Bereiche gleichzeitig auswählen.
-</p>
+            <div id="orders"></div>
+        </div>
 
+        <div>
+
+            <div class="panel">
+                <div class="panel-title">
+                    <span>GLOBAL NETWORK</span>
+                    <span>LIVE</span>
+                </div>
+
+                <div class="map" id="map"></div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-title">
+                    <span>SYSTEM LOG</span>
+                    <span class="green">CONNECTED</span>
+                </div>
+
+                <div class="log" id="log"></div>
+            </div>
+
+        </div>
+    </div>
 </div>
-
-</div>
-
-<div id="goals" class="grid g3"></div>
-
-<div class="box" style="margin-top:12px">
-
-Ausgewählt:
-
-<b id="chosen">Noch nichts</b>
-
-</div>
-
-
-<div class="grid g3" style="margin-top:12px">
-
-<div class="box">
-
-<b>⏱️ Zeit</b>
-
-<select id="time"
-onchange="S.time=this.value;save()"
-style="width:100%;margin-top:8px;padding:10px;background:#090d15;color:white;border:1px solid var(--line);border-radius:9px">
-
-<option>5 Minuten</option>
-<option selected>15 Minuten</option>
-<option>30 Minuten</option>
-<option>60+ Minuten</option>
-
-</select>
-
-</div>
-
-
-<div class="box">
-
-<b>🔥 Schwierigkeit</b>
-
-<select id="difficulty"
-onchange="S.diff=this.value;save()"
-style="width:100%;margin-top:8px;padding:10px;background:#090d15;color:white;border:1px solid var(--line);border-radius:9px">
-
-<option>Easy</option>
-<option selected>Normal</option>
-<option>Pro</option>
-
-</select>
-
-</div>
-
-
-<div class="box">
-
-<b>💰 Budget</b>
-
-<input
-id="budget"
-type="range"
-min="0"
-max="200"
-value="30"
-oninput="S.budget=+this.value;budgetText.textContent=this.value+' €';save()"
-style="width:100%;accent-color:var(--purple)"
->
-
-<span id="budgetText">30 €</span>
-
-</div>
-
-</div>
-
-
-<button
-class="btn primary"
-style="width:100%;margin-top:12px"
-onclick="makePlan()">
-
-✨ MEINEN PLAN ERSTELLEN
-
-</button>
-
-</section>
-
-
-
-<section id="dash" class="section">
-
-<div class="head">
-
-<div>
-
-<h2>📊 Dashboard</h2>
-
-<p class="muted">
-Fortschritt statt Perfektion.
-</p>
-
-</div>
-
-<button class="btn" onclick="mission()">
-🎲 Daily Mission
-</button>
-
-</div>
-
-
-<div class="grid g2">
-
-<div class="box">
-
-<div class="circle" id="circle">
-
-<div id="score">0</div>
-
-</div>
-
-<h3 style="text-align:center">
-Glow Score
-</h3>
-
-</div>
-
-
-<div class="grid g2">
-
-<div class="box stats">
-
-<strong id="xp">0</strong>
-
-<span>
-⭐ XP
-</span>
-
-</div>
-
-
-<div class="box stats">
-
-<strong id="lvl">1</strong>
-
-<span>
-🎮 Level
-</span>
-
-</div>
-
-
-<div class="box stats">
-
-<strong id="streak">0</strong>
-
-<span>
-🔥 Streak
-</span>
-
-</div>
-
-
-<div class="box stats">
-
-<strong id="done">0</strong>
-
-<span>
-✅ Erledigt
-</span>
-
-</div>
-
-</div>
-
-</div>
-
-
-<div style="margin-top:14px">
-
-<b>
-Level-Fortschritt
-</b>
-
-<div class="bar">
-
-<i id="xpbar"></i>
-
-</div>
-
-</div>
-
-</section>
-
-
-
-<section id="daily" class="section">
-
-<div class="head">
-
-<div>
-
-<h2>✅ Daily Glow</h2>
-
-<p class="muted">
-Deine heutigen Aufgaben.
-</p>
-
-</div>
-
-<span class="tag" id="date"></span>
-
-</div>
-
-<div id="tasks"></div>
-
-</section>
-
-
-
-<section class="section">
-
-<div class="head">
-
-<div>
-
-<h2>🎯 Deine Ziele</h2>
-
-<p class="muted">
-Für jeden ausgewählten Bereich bekommst du eigene Tipps.
-</p>
-
-</div>
-
-</div>
-
-<div id="area" class="grid g2"></div>
-
-</section>
-
-
-
-<section id="routines" class="section">
-
-<div class="head">
-
-<div>
-
-<h2>🌅 Routinen</h2>
-
-<p class="muted">
-Kleine Abläufe, die du anpassen kannst.
-</p>
-
-</div>
-
-</div>
-
-
-<div class="tabs">
-
-<button class="btn active"
-onclick="routine(this,'morning')">
-🌅 Morgen
-</button>
-
-<button class="btn"
-onclick="routine(this,'school')">
-🎒 Schule
-</button>
-
-<button class="btn"
-onclick="routine(this,'evening')">
-🌙 Abend
-</button>
-
-<button class="btn"
-onclick="routine(this,'reset')">
-🧘 Reset
-</button>
-
-</div>
-
-<div id="routine"></div>
-
-</section>
-
-
-
-<section id="challenges" class="section">
-
-<div class="head">
-
-<div>
-
-<h2>🗓️ Challenges</h2>
-
-<p class="muted">
-7 bis 90 Tage.
-</p>
-
-</div>
-
-</div>
-
-<div
-id="challengesGrid"
-class="grid g3">
-</div>
-
-<div
-id="activeChallenge"
-class="box"
-style="margin-top:12px">
-
-Keine aktive Challenge.
-
-</div>
-
-</section>
-
-
-
-<section id="track" class="section">
-
-<div class="head">
-
-<div>
-
-<h2>📈 Tracker</h2>
-
-<p class="muted">
-Klick und sammle Fortschritt.
-</p>
-
-</div>
-
-</div>
-
-
-<div class="grid g4">
-
-
-<div class="box stats">
-
-<strong id="water">0</strong>
-
-<span>
-💧 Gläser
-</span>
-
-<br>
-
-<button class="btn"
-onclick="add('water',2)">
-+ Glas
-</button>
-
-</div>
-
-
-<div class="box stats">
-
-<strong id="move">0</strong>
-
-<span>
-🚶 Bewegung
-</span>
-
-<br>
-
-<button class="btn"
-onclick="add('move',3)">
-+ Einheit
-</button>
-
-</div>
-
-
-<div class="box stats">
-
-<strong id="learn">0</strong>
-
-<span>
-📚 Lernminuten
-</span>
-
-<br>
-
-<button class="btn"
-onclick="add('learn',5)">
-+ 10 Min
-</button>
-
-</div>
-
-
-<div class="box stats">
-
-<strong id="tidy">0</strong>
-
-<span>
-🧹 Resets
-</span>
-
-<br>
-
-<button class="btn"
-onclick="add('tidy',3)">
-+ Reset
-</button>
-
-</div>
-
-</div>
-
-</section>
-
-
-
-<section class="section">
-
-<div class="head">
-
-<div>
-
-<h2>👕 Outfit Builder</h2>
-
-<p class="muted">
-Kombinationen ohne Marken-Zwang.
-</p>
-
-</div>
-
-</div>
-
-
-<div class="box" style="text-align:center">
-
-<div id="outfit" style="font-size:55px">
-👕👖👟
-</div>
-
-<h3 id="outfitName">
-Casual Clean
-</h3>
-
-<p id="outfitDesc" class="muted">
-Basic Shirt + Jeans + Sneaker
-</p>
-
-<button class="btn primary"
-onclick="outfit()">
-🎲 Neues Outfit
-</button>
-
-</div>
-
-</section>
-
-
-
-
-<section id="profile" class="section">
-<div class="head"><div><h2>🧍 Mein Profil</h2><p class="muted">Diese Angaben werden nur auf deinem Gerät gespeichert und helfen GlowCheck, Tipps passender zu machen.</p></div></div>
-<div class="profileGrid">
-<div class="box"><b>🎂 Alter</b><input id="pAge" type="number" min="10" max="99" placeholder="z.B. 14"></div>
-<div class="box"><b>📏 Größe (cm)</b><input id="pHeight" type="number" min="100" max="230" placeholder="z.B. 170"></div>
-<div class="box"><b>⚖️ Gewicht (kg)</b><input id="pWeight" type="number" min="25" max="250" step="0.1" placeholder="z.B. 60"></div>
-<div class="box"><b>🧑 Profil</b><select id="pGender"><option value="">Nicht angeben</option><option value="junge">Junge</option><option value="maedchen">Mädchen</option><option value="divers">Divers</option></select></div>
-</div>
-<div class="box" style="margin-top:12px"><b>💡 Wichtig:</b> Gewicht und Größe werden hier nicht benutzt, um dich als „gut“ oder „schlecht“ zu bewerten. Besonders im Wachstum sind Körper sehr unterschiedlich. GlowCheck gibt deshalb Gewohnheits-, Style- und Trainingshinweise statt Abnehmziele.</div>
-<button class="btn primary" style="margin-top:12px" onclick="saveProfile()">💾 Profil speichern</button>
-<div id="profileTips" style="margin-top:12px"></div>
-</section>
-
-<section id="outfits" class="section">
-<div class="head"><div><h2>👕 Mega Outfit Builder</h2><p class="muted">Wähle Teile oder lass GlowCheck einen kompletten Look bauen.</p></div><button class="btn primary" onclick="generateLook()">🎲 Kompletten Look</button></div>
-<div class="grid g3">
-<div class="box"><b>👖 Hose</b><select id="pants" onchange="updateLook()" style="width:100%;margin-top:8px;padding:10px;background:#090d15;color:white;border:1px solid var(--line);border-radius:9px"></select></div>
-<div class="box"><b>👕 Oberteil</b><select id="shirt" onchange="updateLook()" style="width:100%;margin-top:8px;padding:10px;background:#090d15;color:white;border:1px solid var(--line);border-radius:9px"></select></div>
-<div class="box"><b>👟 Sneaker</b><select id="shoe" onchange="updateLook()" style="width:100%;margin-top:8px;padding:10px;background:#090d15;color:white;border:1px solid var(--line);border-radius:9px"></select></div>
-</div>
-<div class="box outfitCard" style="margin-top:12px;text-align:center"><div id="lookEmoji" style="font-size:52px">👕👖👟</div><h3 id="lookTitle">Dein Look</h3><div id="lookParts" class="lookParts"></div><p id="shoeTip" class="sneakerPick muted">👟 Sneaker-Tipp erscheint hier.</p><div id="fitTip" class="tag">Fit-Tipp</div></div>
-</section>
-
-<section id="gym" class="section">
-<div class="head"><div><h2>🏋️ Gym & Kraft</h2><p class="muted">Trainiere Technik und Fortschritt – nicht Ego-Gewichte.</p></div></div>
-<div class="grid g3">
-<div class="box"><b>🎚️ Level</b><select id="gymLevel" onchange="S.gymLevel=this.value;save();renderGym()" style="width:100%;margin-top:8px;padding:10px;background:#090d15;color:white;border:1px solid var(--line);border-radius:9px"><option>Anfänger</option><option>Fortgeschritten</option></select></div>
-<div class="box"><b>🏋️ Bankdrücken – Trainingsgewicht</b><input id="benchWeight" type="number" min="0" max="300" step="0.5" placeholder="kg" style="width:100%;margin-top:8px;padding:10px;background:#090d15;color:white;border:1px solid var(--line);border-radius:9px"><button class="btn" style="margin-top:8px" onclick="saveBench()">Speichern</button></div>
-<div class="box"><b>🔁 Wiederholungen</b><select id="benchReps" style="width:100%;margin-top:8px;padding:10px;background:#090d15;color:white;border:1px solid var(--line);border-radius:9px"><option>8</option><option>10</option><option>12</option></select></div>
-</div>
-<div class="box" style="margin-top:12px"><b>⚠️ Sicherheit:</b> Kein Maximaltest allein. Gerade im Wachstum sind saubere Technik, passende Gewichte, Aufwärmen und Aufsicht wichtiger als eine möglichst hohe Zahl. Wenn du neu bist, lass dir Übungen von einer qualifizierten Person zeigen.</div>
-<h3 style="margin-top:18px">🔥 Dein Übungsplan</h3><div id="exerciseList" class="grid g2"></div>
-<div id="gymTips" style="margin-top:12px"></div>
-</section>
-
-<section id="shop" class="section">
-
-<div class="head">
-
-<div>
-
-<h2>🛒 Smart Shop</h2>
-
-<p class="muted">
-Produktideen und Preisvergleich-Suchen.
-</p>
-
-</div>
-
-</div>
-
-
-<input
-id="shopSearch"
-class="search"
-placeholder="🔎 Suche Haut, Shirt, Haare..."
-oninput="shop()"
->
-
-
-<div
-id="products"
-class="grid g3"
-style="margin-top:12px">
-</div>
-
-</section>
-
-
-
-<section class="section">
-
-<div class="head">
-
-<div>
-
-<h2>🧠 Glow Quiz</h2>
-
-<p class="muted">
-Teste dein Wissen und sammle XP.
-</p>
-
-</div>
-
-</div>
-
-<div id="quizbox"></div>
-
-</section>
-
-
-
-<section id="academy" class="section">
-
-<div class="head">
-
-<div>
-
-<h2>📚 GlowCheck Academy</h2>
-
-<p class="muted">
-Praktische Guides für deinen Alltag.
-</p>
-
-</div>
-
-</div>
-
-
-<input
-id="academySearch"
-class="search"
-placeholder="🔎 Academy durchsuchen..."
-oninput="academy()"
->
-
-
-<div
-id="articles"
-class="grid g3"
-style="margin-top:12px">
-</div>
-
-</section>
-
-
-
-<section class="section">
-
-<div class="head">
-
-<div>
-
-<h2>📅 Wochenplan</h2>
-
-<p class="muted">
-Flexibel und ohne Druck.
-</p>
-
-</div>
-
-</div>
-
-<div id="week" class="grid g4"></div>
-
-</section>
-
-
-
-<section class="section">
-
-<div class="head">
-
-<div>
-
-<h2>🏆 Achievements</h2>
-
-<p class="muted">
-Deine Meilensteine.
-</p>
-
-</div>
-
-</div>
-
-<div id="achievements" class="grid g4"></div>
-
-</section>
-
-
-</main>
-
 
 <footer>
-
-✨ <b>GlowCheck</b>
-— Build better habits. Be yourself.
-
-<br><br>
-
-Allgemeine Lifestyle-Informationen;
-keine medizinische Diagnose oder Behandlung.
-
+    BLACKVAULT NETWORK // FICTIONAL DATABASE // SIMULATION ONLY
 </footer>
 
-
-<div
-id="modal"
-class="modal hidden"
-onclick="if(event.target===this)closeModal()">
-
-<div>
-
-<button
-class="btn close"
-onclick="closeModal()">
-✕
-</button>
-
-<div id="modalBody"></div>
-
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <h2 id="modalTitle">CONTRACT DETAILS</h2>
+        <p id="modalInfo"></p>
+        <div id="modalStatus"></div>
+        <button id="acceptButton">ACCEPT CONTRACT</button>
+        <button class="close" onclick="closeModal()">CLOSE</button>
+    </div>
 </div>
-
-</div>
-
-
-<div id="toast" class="toast"></div>
-
-
 
 <script>
+const products = [
+    "Medical Support Units",
+    "Emergency Transport Systems",
+    "Communications Equipment",
+    "Protective Equipment",
+    "Field Logistics Vehicles",
+    "Emergency Medical Supplies",
+    "Portable Power Systems",
+    "Satellite Communication Kits",
+    "Disaster Response Equipment",
+    "Water Purification Systems",
+    "Mobile Hospital Equipment",
+    "Rescue Support Packages"
+];
 
-const G={
+const regions = [
+    "NORTHMARK",
+    "EASTVALE",
+    "WESTORIA",
+    "SOUTHPORT",
+    "NEW AURORA",
+    "GREYHAVEN",
+    "VANTERRA",
+    "SOLARA"
+];
 
-haut:[
-"🧴",
-"Haut",
-"Einfache Pflege statt 20 Produkte",
-[
-"sanft reinigen",
-"Feuchtigkeit nach Bedarf",
-"tagsüber Sonnenschutz bedenken",
-"nicht ständig drücken",
-"neue Produkte einzeln testen"
-]
-],
+let contracts = [];
+let acceptedCount = 0;
+let expiredCount = 0;
+let selectedContract = null;
+let nextId = 10001;
 
-haare:[
-"💇",
-"Haare",
-"Pflege passend zu deinem Haartyp",
-[
-"Haartyp beachten",
-"Hitze reduzieren",
-"passende Pflege testen",
-"nicht unnötig strapazieren",
-"bei starken Problemen Fachperson fragen"
-]
-],
+const ordersElement = document.getElementById("orders");
 
-style:[
-"👕",
-"Style",
-"Passform, Farben und Basics",
-[
-"Passform prüfen",
-"2–3 Farben kombinieren",
-"Schuhe sauber halten",
-"Basics wählen",
-"Marken sind kein Muss"
-]
-],
+function random(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
 
-fitness:[
-"🏃",
-"Fitness",
-"Bewegung Schritt für Schritt",
-[
-"regelmäßig bewegen",
-"Technik vor Gewicht",
-"Erholung einplanen",
-"Sport wählen, der Spaß macht"
-]
-],
+function addLog(message) {
+    const log = document.getElementById("log");
+    const entry = document.createElement("div");
 
-schlaf:[
-"😴",
-"Schlaf",
-"Eine entspannte Schlafroutine",
-[
-"ähnliche Schlafzeiten",
-"abends weniger Bildschirm",
-"Zimmer angenehm halten",
-"genug Schlafzeit einplanen"
-]
-],
+    entry.textContent =
+        "[" + new Date().toLocaleTimeString() + "] " + message;
 
-hygiene:[
-"🧼",
-"Hygiene",
-"Gepflegte Alltags-Basics",
-[
-"regelmäßig duschen",
-"Hände waschen",
-"saubere Kleidung",
-"Nägel pflegen",
-"Handtücher wechseln"
-]
-],
+    log.prepend(entry);
 
-smile:[
-"🦷",
-"Zähne",
-"Mundpflege als Gewohnheit",
-[
-"Zähne regelmäßig putzen",
-"Zahnzwischenräume pflegen",
-"Kontrollen wahrnehmen",
-"nicht aggressiv schrubben",
-"bei Beschwerden Zahnarzt fragen"
-]
-],
+    while (log.children.length > 35) {
+        log.removeChild(log.lastChild);
+    }
+}
 
-posture:[
-"🧍",
-"Haltung",
-"Bewegung statt starr sitzen",
-[
-"Sitzpausen",
-"regelmäßig aufstehen",
-"Schultern entspannen",
-"bewegen statt festhalten",
-"nichts erzwingen"
-]
-],
+function generateContract() {
+    const product = products[random(0, products.length - 1)];
+    const region = regions[random(0, regions.length - 1)];
 
-food:[
-"🥗",
-"Ernährung",
-"Ausgewogen statt extrem",
-[
-"Vielfalt",
-"regelmäßig trinken",
-"Obst/Gemüse einbauen",
-"genug essen",
-"keine Crash-Diäten"
-]
-],
+    const contract = {
+        id: nextId++,
+        product,
+        region,
+        quantity: random(20, 900),
+        price: random(15000, 950000),
+        created: Date.now(),
+        expires: Date.now() + 60000,
+        status: "PENDING"
+    };
 
-confidence:[
-"🧠",
-"Selbstvertrauen",
-"Kleine Versprechen an dich selbst",
-[
-"Fortschritt beachten",
-"weniger vergleichen",
-"neue Dinge probieren",
-"zuhören",
-"Fehler als Lernen sehen"
-]
-],
+    contracts.unshift(contract);
 
-energy:[
-"⚡",
-"Energie",
-"Alltag besser strukturieren",
-[
-"Schlaf",
-"Bewegung",
-"regelmäßig essen",
-"Pausen",
-"Tageslicht"
-]
-],
+    addLog("NEW CONTRACT GENERATED: #" + contract.id);
 
-vibe:[
-"✨",
-"Ausstrahlung",
-"Pflege, Auftreten und Respekt",
-[
-"freundlich sein",
-"zuhören",
-"Basics pflegen",
-"entspannt auftreten",
-"andere respektieren"
-]
-]
+    renderOrders();
+    updateStats();
+}
 
+function generateBatch() {
+    for (let i = 0; i < 10; i++) {
+        generateContract();
+    }
+}
+
+function renderOrders() {
+    ordersElement.innerHTML = "";
+
+    contracts.slice(0, 100).forEach(contract => {
+        const remaining = Math.max(
+            0,
+            Math.ceil((contract.expires - Date.now()) / 1000)
+        );
+
+        const row = document.createElement("div");
+        row.className = "order";
+
+        let statusClass = "pending";
+        let statusText = "PENDING";
+
+        if (contract.status === "ACCEPTED") {
+            statusClass = "accepted";
+            statusText = "ACCEPTED";
+        }
+
+        if (contract.status === "EXPIRED") {
+            statusClass = "expired";
+            statusText = "EXPIRED";
+        }
+
+        row.innerHTML = `
+            <div>
+                <div class="order-name">${contract.product}</div>
+                <div class="order-id">
+                    #${contract.id} // ${contract.region}
+                </div>
+            </div>
+
+            <div>
+                <div class="order-price">
+                    $${contract.price.toLocaleString("en-US")}
+                </div>
+                <div class="timer">
+                    ${contract.status === "PENDING"
+                        ? remaining + " SEC REMAINING"
+                        : contract.status}
+                </div>
+            </div>
+
+            <div class="status ${statusClass}">
+                ${statusText}
+            </div>
+        `;
+
+        row.onclick = () => openContract(contract.id);
+
+        ordersElement.appendChild(row);
+    });
+}
+
+function updateStats() {
+    document.getElementById("active").textContent =
+        contracts.filter(c => c.status === "PENDING").length;
+
+    document.getElementById("accepted").textContent =
+        acceptedCount;
+
+    document.getElementById("expired").textContent =
+        expiredCount;
+}
+
+function openContract(id) {
+    selectedContract = contracts.find(c => c.id === id);
+
+    if (!selectedContract) return;
+
+    document.getElementById("modalTitle").textContent =
+        "CONTRACT #" + selectedContract.id;
+
+    document.getElementById("modalInfo").innerHTML = `
+        ITEM: ${selectedContract.product}<br>
+        REGION: ${selectedContract.region}<br>
+        QUANTITY: ${selectedContract.quantity.toLocaleString()} UNITS<br>
+        ESTIMATED VALUE: $${selectedContract.price.toLocaleString("en-US")}<br>
+        CONTRACT TYPE: FICTIONAL LOGISTICS<br>
+        STATUS: ${selectedContract.status}
+    `;
+
+    const button = document.getElementById("acceptButton");
+
+    button.style.display =
+        selectedContract.status === "PENDING" ? "inline-block" : "none";
+
+    document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+}
+
+document.getElementById("acceptButton").onclick = function() {
+    if (!selectedContract ||
+        selectedContract.status !== "PENDING") return;
+
+    selectedContract.status = "ACCEPTED";
+    acceptedCount++;
+
+    addLog("CONTRACT #" + selectedContract.id +
+        " ACCEPTED // LOCAL SIMULATION");
+
+    closeModal();
+    renderOrders();
+    updateStats();
 };
 
-
-
-const ARTICLES=[
-
-["🧴","Hautpflege Basics","Eine einfache Routine ist oft leichter durchzuhalten als zehn Produkte.","Beginne klein und ändere nicht alles gleichzeitig."],
-
-["☀️","Sonnenschutz","UV-Schutz ist ein wichtiger Teil von Hautpflege.","Bei längerer Zeit draußen kann Sonnenschutz sinnvoll sein."],
-
-["💇","Haare verstehen","Nicht jeder Trend passt zu jedem Haartyp.","Beobachte, was zu deiner Struktur und deinem Alltag passt."],
-
-["👕","Passform","Passform kann ein Outfit sofort ordentlicher wirken lassen.","Schultern, Länge und Bund sind einfache Punkte zum Prüfen."],
-
-["🎨","Farben","Du brauchst keine komplizierte Farbtheorie.","Starte mit neutralen Farben plus einem Akzent."],
-
-["👟","Schuhe","Saubere Schuhe machen ein Outfit gepflegter.","Kurze regelmäßige Reinigung reicht oft."],
-
-["🏃","Fitness Basics","Regelmäßigkeit schlägt extremes Training.","Technik, Erholung und Spaß zählen."],
-
-["💪","Krafttraining","Kontrollierte Bewegungen sind wichtiger als möglichst viel Gewicht.","Neue Übungen zuerst sauber lernen."],
-
-["🚶","Alltagsbewegung","Bewegung muss kein Workout sein.","Spaziergänge und Pausen zählen ebenfalls."],
-
-["😴","Schlafroutine","Ein stabiler Rhythmus kann den Alltag erleichtern.","Versuche möglichst ähnliche Schlafzeiten."],
-
-["📱","Abend ohne Handy","Ein Abstand zum Bildschirm kann beim Abschalten helfen.","Teste 20–30 Minuten ohne Handy."],
-
-["🧠","Selbstvertrauen","Selbstvertrauen entsteht durch Erfahrungen.","Setze kleine Ziele und halte sie ein."],
-
-["🗣️","Kommunikation","Gute Ausstrahlung bedeutet auch zuhören.","Fragen stellen und andere ausreden lassen."],
-
-["🧼","Hygiene","Gepflegte Basics brauchen kein Luxusbudget.","Sauberkeit und Routine sind die Grundlage."],
-
-["🦷","Zahnpflege","Mundpflege gehört in die tägliche Routine.","Regelmäßig putzen und Zahnzwischenräume pflegen."],
-
-["🥗","Ernährung","Extreme Diäten sind keine gute Idee.","Vielfalt und regelmäßige Mahlzeiten sind ein guter Anfang."],
-
-["💧","Trinken","Wasser ist eine einfache Standardwahl.","Über den Tag verteilt trinken."],
-
-["💰","Smart Shopping","Du musst nicht jeden Online-Trend kaufen.","Bedarf prüfen, dann Preis vergleichen."],
-
-["🛒","Produkt-Check","Ein Produkt ist kein magischer Fix.","Bewertungen und Inhaltsstoffe kritisch ansehen."],
-
-["🧥","Capsule Wardrobe","Wenige Teile können viele Outfits ergeben.","Neutrale Basics sind leicht kombinierbar."],
-
-["🧹","Zimmer Reset","Eine kleine Aufräumrunde kann den Kopf entlasten.","5 Minuten reichen für einen sichtbaren Start."],
-
-["⏰","Disziplin","Perfektion ist nicht das Ziel.","Nach einem schlechten Tag wieder anfangen."],
-
-["🌱","Gewohnheiten","Kleine Gewohnheiten wachsen langsam.","Mach die gewünschte Handlung möglichst einfach."],
-
-["🎯","Ziele","Konkrete Ziele sind leichter als 'besser werden'.","Definiere eine Handlung für heute."],
-
-["📵","Social Media","Online sieht man oft nur Ausschnitte.","Bewusst nutzen und Pausen machen."],
-
-["💬","Respekt","Ein echter Glow ist auch, wie du andere behandelst.","Freundlichkeit kostet nichts."],
-
-["🧘","Stress Reset","Kurze Pausen helfen beim Sortieren.","Atmen, kurz rausgehen oder Aufgabe wechseln."],
-
-["📚","Lernen","10 fokussierte Minuten sind ein guter Start.","Timer setzen und Ablenkungen entfernen."],
-
-["🪥","Routine statt Motivation","Du musst nicht jeden Tag motiviert sein.","Mach den Start so einfach wie möglich."],
-
-["🧺","Kleidungspflege","Gepflegte Kleidung wirkt oft besser als teure Kleidung.","Waschen und ordentlich aufbewahren."]
-
-];
-
-
-
-const PRODUCTS=[
-
-["🧴","Sanfter Cleanser","Haut",5,"sanfter cleanser"],
-
-["🧴","Feuchtigkeitscreme","Haut",8,"feuchtigkeitscreme"],
-
-["☀️","Sonnenschutz","Haut",9,"gesicht sonnenschutz"],
-
-["💇","Shampoo","Haare",5,"shampoo"],
-
-["💇","Conditioner","Haare",6,"conditioner"],
-
-["👕","Basic T-Shirt","Style",10,"basic t shirt"],
-
-["👖","Straight Jeans","Style",25,"straight jeans"],
-
-["👟","Sneaker","Style",30,"alltag sneaker"],
-
-["🏃","Sportshirt","Fitness",12,"sportshirt"],
-
-["🧘","Trainingsmatte","Fitness",15,"yoga matte"],
-
-["🦷","Zahnbürste","Zähne",4,"zahnbürste"],
-
-["🦷","Zahnseide","Zähne",3,"zahnseide"],
-
-["💧","Trinkflasche","Ernährung",10,"trinkflasche"],
-
-["🧼","Duschgel","Hygiene",4,"duschgel"],
-
-["🧴","Handcreme","Pflege",4,"handcreme"]
-
-];
-
-
-
-const CHALLENGES=[
-
-["🌱","7 Tage Basics",7,"Jeden Tag eine kleine Aufgabe"],
-
-["🔥","14 Tage Routine",14,"Zwei Wochen deine wichtigsten Gewohnheiten"],
-
-["🚀","30 Tage Fokus",30,"Ein Monat mit kleinen Schritten"],
-
-["💎","60 Tage Build",60,"Langfristig Routine aufbauen"],
-
-["👑","90 Tage Legend",90,"Drei Monate konsequent, aber flexibel"],
-
-["👕","7 Tage Style",7,"Jeden Tag einen Style-Check"],
-
-["🧴","7 Tage Pflege",7,"Eine einfache Pflege-Routine"],
-
-["🏃","14 Tage Bewegung",14,"Regelmäßig bewegen ohne Extreme"]
-
-];
-
-
-
-const QUESTIONS=[
-
-["Was hilft langfristig meist mehr?","Perfektion","Kleine regelmäßige Schritte",1],
-
-["Was ist beim Training wichtig?","Saubere Technik","Immer maximal schwer",0],
-
-["Was ist beim Kleidungskauf sinnvoll?","Nur Marken","Passform und Bedarf",1],
-
-["Was gehört zur Mundpflege?","Regelmäßig putzen","Einmal pro Woche",0],
-
-["Was kann beim Schlaf helfen?","Unregelmäßigkeit","Konstanter Rhythmus",1],
-
-["Was ist Selbstvertrauen?","Nie Fehler machen","Trotz Fehlern weitermachen",1],
-
-["Was ist cleveres Shopping?","Jeden Trend kaufen","Bedarf und Preis prüfen",1],
-
-["Was ist eine gute Ernährungsidee?","Crash-Diät","Vielfalt und Regelmäßigkeit",1]
-
-];
-
-
-
-let S={
-
-goals:[],
-time:"15 Minuten",
-diff:"Normal",
-budget:30,
-xp:0,
-done:[],
-streak:0,
-last:"",
-water:0,
-move:0,
-learn:0,
-tidy:0,
-quiz:0,
-challenge:null
-
-};
-
-
-
-function save(){
-
-localStorage.setItem(
-"glowcheck",
-JSON.stringify(S)
-);
-
+function updateContracts() {
+    const now = Date.now();
+
+    contracts.forEach(contract => {
+        if (
+            contract.status === "PENDING" &&
+            now >= contract.expires
+        ) {
+            contract.status = "EXPIRED";
+            expiredCount++;
+
+            addLog("CONTRACT #" + contract.id + " EXPIRED");
+        }
+    });
+
+    renderOrders();
+    updateStats();
 }
 
-
-
-function load(){
-
-try{
-
-const x=JSON.parse(
-localStorage.getItem("glowcheck")
-);
-
-if(x)
-S={...S,...x};
-
-}catch(e){}
-
+function updateClock() {
+    document.getElementById("clock").textContent =
+        new Date().toLocaleTimeString();
 }
 
+function createMapNodes() {
+    const map = document.getElementById("map");
 
+    for (let i = 0; i < 18; i++) {
+        const node = document.createElement("div");
+        node.className = "node";
 
-function go(id){
+        node.style.left = random(5, 95) + "%";
+        node.style.top = random(5, 90) + "%";
 
-document
-.getElementById(id)
-?.scrollIntoView({
-behavior:"smooth"
-});
-
+        map.appendChild(node);
+    }
 }
 
+function scheduleNextBatch() {
+    const delay = random(1000, 30000);
 
-
-function toast(t){
-
-const e=document.getElementById("toast");
-
-e.textContent=t;
-
-e.classList.add("show");
-
-setTimeout(
-()=>e.classList.remove("show"),
-2000
-);
-
+    setTimeout(() => {
+        generateBatch();
+        scheduleNextBatch();
+    }, delay);
 }
 
+// INITIALIZATION
 
+createMapNodes();
 
-function today(){
+addLog("BLACKVAULT SYSTEM INITIALIZED");
+addLog("SIMULATION DATABASE CONNECTED");
+addLog("WAITING FOR INCOMING CONTRACTS");
 
-return new Date()
-.toISOString()
-.slice(0,10);
+generateBatch();
 
-}
+scheduleNextBatch();
 
+setInterval(updateContracts, 500);
+setInterval(updateClock, 1000);
 
-
-function renderGoals(){
-
-const e=document.getElementById("goals");
-
-e.innerHTML="";
-
-Object.entries(G).forEach(
-([id,g])=>{
-
-const b=document.createElement("button");
-
-b.className=
-"goal "+
-(S.goals.includes(id)?"sel":"");
-
-b.innerHTML=`
-
-<i>${g[0]}</i>
-
-<b>${g[1]}</b>
-
-<small>${g[2]}</small>
-
-`;
-
-b.onclick=()=>{
-
-if(S.goals.includes(id)){
-
-S.goals=S.goals.filter(
-x=>x!==id
-);
-
-}else{
-
-S.goals.push(id);
-
-}
-
-save();
-
-renderAll();
-
-};
-
-e.appendChild(b);
-
-});
-
-
-
-document.getElementById("chosen")
-.textContent=
-
-S.goals.length
-
-?S.goals
-.map(x=>G[x][1])
-.join(" • ")
-
-:"Noch nichts";
-
-}
-
-
-
-function makePlan(){
-
-if(!S.goals.length){
-
-toast("🎯 Wähle mindestens einen Bereich");
-
-return;
-
-}
-
-S.xp+=25;
-
-save();
-
-renderAll();
-
-go("dash");
-
-toast("✨ Plan erstellt! +25 XP");
-
-}
-
-
-
-function taskList(){
-
-let x=[
-
-["💧","Trinken",
-"Regelmäßig über den Tag verteilt trinken."],
-
-["🚶","Bewegung",
-"Eine kurze Bewegungspause machen."],
-
-["🧹","5-Minuten Reset",
-"Einen kleinen Bereich aufräumen."]
-
-];
-
-
-
-S.goals.forEach(id=>
-
-x.push([
-
-G[id][0],
-
-G[id][1],
-
-G[id][4][0]+"."
-
-])
-
-);
-
-
-
-if(S.diff==="Pro")
-
-x.push(
-
-["📚","Academy",
-"Einen Guide lesen."],
-
-["📝","Morgen planen",
-"Eine kleine Priorität notieren."]
-
-);
-
-
-
-return x.slice(
-0,
-S.diff==="Easy"?5:
-S.diff==="Pro"?10:8
-);
-
-}
-
-
-
-function renderTasks(){
-
-const e=document.getElementById("tasks");
-
-e.innerHTML="";
-
-document.getElementById("date")
-.textContent=
-new Date().toLocaleDateString("de-DE");
-
-
-
-taskList().forEach((t,i)=>{
-
-const d=document.createElement("div");
-
-const yes=S.done.includes(i);
-
-d.className=
-"task "+
-(yes?"done":"");
-
-d.innerHTML=`
-
-<input type="checkbox" ${yes?"checked":""}>
-
-<div>
-
-<b>${t[0]} ${t[1]}</b>
-
-<div class="small">
-${t[2]}
-</div>
-
-</div>
-
-`;
-
-
-
-d.querySelector("input")
-.onchange=z=>{
-
-if(z.target.checked){
-
-if(!S.done.includes(i)){
-
-S.done.push(i);
-
-S.xp+=20;
-
-updateStreak();
-
-toast("+20 XP ⭐");
-
-}
-
-}else{
-
-S.done=
-S.done.filter(n=>n!==i);
-
-}
-
-save();
-
-renderAll();
-
-};
-
-e.appendChild(d);
-
-});
-
-}
-
-
-
-function updateStreak(){
-
-const t=today();
-
-if(S.last===t)return;
-
-if(!S.last){
-
-S.streak=1;
-
-}else{
-
-const d=Math.round(
-
-(new Date(t)-
-new Date(S.last))
-/86400000
-
-);
-
-S.streak=
-d===1
-?S.streak+1
-:1;
-
-}
-
-S.last=t;
-
-}
-
-
-
-function renderDash(){
-
-const score=Math.min(
-
-100,
-
-15+
-S.goals.length*5+
-S.done.length*7+
-Math.min(20,S.xp/25)
-
-);
-
-
-
-document.getElementById("score")
-.textContent=Math.round(score);
-
-
-
-document
-.getElementById("circle")
-.style
-.setProperty(
-"--score",
-score+"%"
-);
-
-
-
-document.getElementById("xp")
-.textContent=S.xp;
-
-
-
-document.getElementById("lvl")
-.textContent=
-Math.floor(S.xp/100)+1;
-
-
-
-document.getElementById("streak")
-.textContent=S.streak;
-
-
-
-document.getElementById("done")
-.textContent=S.done.length;
-
-
-
-document.getElementById("xpbar")
-.style.width=
-(S.xp%100)+"%";
-
-}
-
-
-
-function renderArea(){
-
-const e=document.getElementById("area");
-
-e.innerHTML="";
-
-
-
-S.goals.forEach(id=>{
-
-const g=G[id];
-
-const d=document.createElement("div");
-
-d.className="box";
-
-
-
-d.innerHTML=`
-
-<h3>
-${g[0]} ${g[1]}
-</h3>
-
-<p class="muted">
-${g[2]}
-</p>
-
-<ul>
-
-${g[3]
-.map(x=>`<li>${x}</li>`)
-.join("")}
-
-</ul>
-
-`;
-
-e.appendChild(d);
-
-});
-
-
-
-if(!e.children.length)
-
-e.innerHTML=
-"<div class=box>🎯 Wähle oben Ziele aus.</div>";
-
-}
-
-
-
-const ROUTINES={
-
-morning:[
-"🌅 Tageslicht",
-"💧 Wasser",
-"🧼 Hygiene",
-"👕 Outfit",
-"🎒 Tasche"
-],
-
-school:[
-"💧 Trinken",
-"🚶 Bewegungspause",
-"🥗 Mahlzeit",
-"🧠 10 Min Fokus",
-"🎒 Morgen vorbereiten"
-],
-
-evening:[
-"🧼 Abendpflege",
-"🦷 Zähne",
-"📱 Handy-Pause",
-"🎒 Morgen vorbereiten",
-"😴 Runterfahren"
-],
-
-reset:[
-"🧹 5 Min Ordnung",
-"🚶 Spaziergang",
-"💧 Trinken",
-"🧘 Ruhig atmen",
-"📝 Morgen planen"
-]
-
-};
-
-
-
-function routine(btn,key){
-
-document
-.querySelectorAll(".tabs button")
-.forEach(x=>
-x.classList.remove("active")
-);
-
-btn.classList.add("active");
-
-
-
-document.getElementById("routine")
-.innerHTML=
-
-`<div class="grid g2">`
-
-+
-
-ROUTINES[key]
-.map((x,i)=>`
-
-<div class="task">
-
-<input
-type="checkbox"
-onchange="
-if(this.checked){
-S.xp+=5;
-save();
-renderDash();
-toast('+5 XP ⭐')
-}
-">
-
-<div>
-
-<b>
-${i+1}. ${x}
-</b>
-
-<div class="small">
-Kleine Aufgabe, kein Perfektionismus.
-</div>
-
-</div>
-
-</div>
-
-`)
-.join("")
-
-+
-
-"</div>";
-
-}
-
-
-
-function renderChallenges(){
-
-document.getElementById("challengesGrid")
-.innerHTML=
-
-CHALLENGES
-.map(c=>`
-
-<div class="box">
-
-<h3>
-${c[0]} ${c[1]}
-</h3>
-
-<p class="muted">
-${c[3]}
-</p>
-
-<span class="tag">
-${c[2]} Tage
-</span>
-
-<br>
-
-<button
-class="btn"
-onclick="startChallenge('${c[1]}',${c[2]})">
-
-Starten
-
-</button>
-
-</div>
-
-`)
-.join("");
-
-
-
-document.getElementById("activeChallenge")
-.innerHTML=
-
-S.challenge
-
-?
-
-`🔥 <b>${S.challenge[0]}</b>
-— ${S.challenge[1]} Tage Challenge aktiv.`
-
-:
-
-"Keine aktive Challenge.";
-
-}
-
-
-
-function startChallenge(n,d){
-
-S.challenge=[
-n,
-d,
-Date.now()
-];
-
-S.xp+=10;
-
-save();
-
-renderAll();
-
-toast("🔥 Challenge gestartet!");
-
-}
-
-
-
-function add(k,x){
-
-S[k]++;
-
-S.xp+=x;
-
-save();
-
-renderAll();
-
-toast("+"+x+" XP ⭐");
-
-}
-
-
-
-function shop(){
-
-const q=
-document
-.getElementById("shopSearch")
-.value
-.toLowerCase();
-
-
-
-const e=
-document.getElementById("products");
-
-e.innerHTML="";
-
-
-
-PRODUCTS
-.filter(p=>
-p.join(" ")
-.toLowerCase()
-.includes(q)
-)
-.forEach(p=>{
-
-const d=
-document.createElement("div");
-
-d.className=
-"box product";
-
-
-
-d.innerHTML=`
-
-<div style="font-size:30px">
-${p[0]}
-</div>
-
-<h3>
-${p[1]}
-</h3>
-
-<p class="muted">
-${p[2]}
-</p>
-
-<div class="price">
-ab ~${p[3]} €
-</div>
-
-<small class="muted">
-Nur Orientierung —
-Preis vor Kauf prüfen.
-</small>
-
-<a
-target="_blank"
-rel="noopener"
-href="https://www.google.com/search?tbm=shop&q=${encodeURIComponent(p[4])}">
-
-🔎 Preise vergleichen
-
-</a>
-
-`;
-
-e.appendChild(d);
-
-});
-
-}
-
-
-
-function academy(){
-
-const q=
-document
-.getElementById("academySearch")
-.value
-.toLowerCase();
-
-
-
-const e=
-document.getElementById("articles");
-
-e.innerHTML="";
-
-
-
-ARTICLES
-.filter(a=>
-a.join(" ")
-.toLowerCase()
-.includes(q)
-)
-.forEach((a,i)=>{
-
-const d=
-document.createElement("div");
-
-d.className="box";
-
-
-
-d.innerHTML=`
-
-<div style="font-size:28px">
-${a[0]}
-</div>
-
-<h3>
-${a[1]}
-</h3>
-
-<p class="muted">
-${a[2]}
-</p>
-
-<p>
-${a[3]}
-</p>
-
-<button
-class="btn"
-onclick="readArticle(${i})">
-
-📖 Lesen
-
-</button>
-
-`;
-
-e.appendChild(d);
-
-});
-
-}
-
-
-
-function readArticle(i){
-
-const a=ARTICLES[i];
-
-openModal(`
-
-<h2>
-${a[0]} ${a[1]}
-</h2>
-
-<p class="muted">
-${a[2]}
-</p>
-
-<hr>
-
-<p>
-${a[3]}
-</p>
-
-<br>
-
-<button
-class="btn primary"
-onclick="
-S.xp+=10;
-save();
-renderAll();
-closeModal();
-toast('+10 XP 📚')
-">
-
-✓ Als gelesen markieren
-
-</button>
-
-`);
-
-}
-
-
-
-function renderQuiz(){
-
-const q=
-QUESTIONS[
-S.quiz%QUESTIONS.length
-];
-
-
-
-document.getElementById("quizbox")
-.innerHTML=`
-
-<div class="box">
-
-<span class="tag">
-Frage ${(S.quiz%QUESTIONS.length)+1}
-/
-${QUESTIONS.length}
-</span>
-
-<h3>
-${q[0]}
-</h3>
-
-<button
-class="btn"
-style="width:100%;margin-top:7px;text-align:left"
-onclick="answer(0)">
-
-${q[1]}
-
-</button>
-
-<button
-class="btn"
-style="width:100%;margin-top:7px;text-align:left"
-onclick="answer(1)">
-
-${q[2]}
-
-</button>
-
-</div>
-
-`;
-
-}
-
-
-
-function answer(n){
-
-const q=
-QUESTIONS[
-S.quiz%QUESTIONS.length
-];
-
-
-
-if(n===q[3]){
-
-S.xp+=20;
-
-toast("Richtig! +20 XP 🧠");
-
-}else{
-
-toast("Fast! 💡");
-
-}
-
-
-
-S.quiz++;
-
-save();
-
-renderAll();
-
-}
-
-
-
-function outfit(){
-
-const x=[
-
-[
-"👕👖👟",
-"Casual Clean",
-"T-Shirt + Jeans + Sneaker"
-],
-
-[
-"🧥👖👟",
-"Layered",
-"Jacke + Jeans + Sneaker"
-],
-
-[
-"👕🩳👟",
-"Summer",
-"T-Shirt + Shorts + Sneaker"
-],
-
-[
-"🧶👖👟",
-"Cozy",
-"Pullover + Jeans + Sneaker"
-],
-
-[
-"👔👖👟",
-"Smart Casual",
-"Hemd + Jeans + Sneaker"
-]
-
-][Math.floor(Math.random()*5)];
-
-
-
-document.getElementById("outfit")
-.textContent=x[0];
-
-document.getElementById("outfitName")
-.textContent=x[1];
-
-document.getElementById("outfitDesc")
-.textContent=x[2];
-
-}
-
-
-
-function mission(){
-
-const x=[
-
-"10 Minuten ohne Social Media",
-
-"5 Minuten aufräumen",
-
-"Kurzer Spaziergang",
-
-"Outfit für morgen vorbereiten",
-
-"Academy-Artikel lesen",
-
-"Jemandem bewusst Danke sagen",
-
-"Eine aufgeschobene Sache erledigen"
-
-];
-
-
-
-openModal(`
-
-<h2>
-🎯 Daily Mission
-</h2>
-
-<div class="box">
-
-<h3>
-${x[Math.floor(Math.random()*x.length)]}
-</h3>
-
-<p class="muted">
-Klein genug, um heute zu starten.
-</p>
-
-</div>
-
-<br>
-
-<button
-class="btn primary"
-onclick="
-S.xp+=5;
-save();
-renderDash();
-closeModal();
-toast('+5 XP ⭐')
-">
-
-Erledigt +5 XP
-
-</button>
-
-`);
-
-}
-
-
-
-function renderWeek(){
-
-document.getElementById("week")
-.innerHTML=[
-
-["Mo","🎯 Ziele"],
-
-["Di","🏃 Bewegung"],
-
-["Mi","🧴 Pflege"],
-
-["Do","📚 Lernen"],
-
-["Fr","👕 Style"],
-
-["Sa","✨ Self-Care"],
-
-["So","😴 Erholen"]
-
-]
-
-.map(x=>`
-
-<div class="box">
-
-<b>${x[0]}</b>
-
-<p class="muted">
-${x[1]}
-</p>
-
-<small>
-Flexibel halten.
-</small>
-
-</div>
-
-`)
-.join("");
-
-}
-
-
-
-function achievements(){
-
-const a=[
-
-["🌱","Erster Schritt",S.done.length>=1],
-
-["🔥","5 Aufgaben",S.done.length>=5],
-
-["⚡","10 Aufgaben",S.done.length>=10],
-
-["💎","25 Aufgaben",S.done.length>=25],
-
-["🎯","2 Ziele",S.goals.length>=2],
-
-["🌟","4 Ziele",S.goals.length>=4],
-
-["⭐","100 XP",S.xp>=100],
-
-["💜","250 XP",S.xp>=250],
-
-["🔥","3 Tage",S.streak>=3],
-
-["🏆","7 Tage",S.streak>=7],
-
-["💧","5 Gläser",S.water>=5],
-
-["🧹","3 Resets",S.tidy>=3]
-
-];
-
-
-
-document.getElementById("achievements")
-.innerHTML=
-
-a.map(x=>`
-
-<div
-class="box"
-style="
-text-align:center;
-opacity:${x[2]?1:.3}
-">
-
-<div style="font-size:32px">
-${x[0]}
-</div>
-
-<b>
-${x[1]}
-</b>
-
-<div class="small">
-${x[2]
-?"Freigeschaltet"
-:"Gesperrt"}
-</div>
-
-</div>
-
-`)
-.join("");
-
-}
-
-
-
-function settings(){
-
-openModal(`
-
-<h2>
-⚙️ Einstellungen
-</h2>
-
-<br>
-
-<button
-class="btn"
-style="width:100%;margin:5px 0"
-onclick="exportData()">
-
-💾 Daten exportieren
-
-</button>
-
-
-<button
-class="btn"
-style="width:100%;margin:5px 0"
-onclick="
-go('setup');
-closeModal()
-">
-
-🎯 Ziele ändern
-
-</button>
-
-
-<button
-class="btn"
-style="width:100%;margin:5px 0"
-onclick="
-document.body.style.fontSize='18px';
-toast('🔠 Große Schrift an')
-">
-
-🔠 Große Schrift
-
-</button>
-
-
-<button
-class="btn"
-style="
-width:100%;
-margin:5px 0;
-background:#35151d
-"
-onclick="resetAll()">
-
-🗑️ Alles löschen
-
-</button>
-
-`);
-
-}
-
-
-
-function exportData(){
-
-const b=
-new Blob(
-[
-JSON.stringify(S,null,2)
-],
-{
-type:"application/json"
-}
-);
-
-const a=
-document.createElement("a");
-
-a.href=
-URL.createObjectURL(b);
-
-a.download=
-"glowcheck-backup.json";
-
-a.click();
-
-}
-
-
-
-function resetAll(){
-
-if(
-confirm(
-"Wirklich alle GlowCheck-Daten löschen?"
-)
-){
-
-localStorage.removeItem(
-"glowcheck"
-);
-
-location.reload();
-
-}
-
-}
-
-
-
-function openModal(x){
-
-document.getElementById("modalBody")
-.innerHTML=x;
-
-document.getElementById("modal")
-.classList.remove("hidden");
-
-}
-
-
-
-function closeModal(){
-
-document.getElementById("modal")
-.classList.add("hidden");
-
-}
-
-
-
-
-
-const PANTS=[
-["black-skinny","Schwarze Skinny Jeans","🖤👖","clean"],["black-baggy","Schwarze Baggy Jeans","🖤👖","street"],["blue-baggy","Blaue Baggy Jeans","💙👖","casual"],["cargo","Cargo Pants","🫒👖","street"],["beige","Beige Chino","🤎👖","smart"],["shorts","Schwarze Shorts","🖤🩳","summer"],["grey","Graue Wide-Leg Hose","🩶👖","minimal"]];
-const SHIRTS=[["white","Weißes Basic T-Shirt","🤍👕"],["black","Schwarzes Basic T-Shirt","🖤👕"],["nike-white","Nike T-Shirt weiß","🤍👕"],["nike-black","Nike T-Shirt schwarz","🖤👕"],["oversized","Oversized T-Shirt","👕✨"],["hoodie","Oversized Hoodie","🧥"],["polo","Polo","👔"]];
-const SHOES=[["white","Weiße Sneaker","🤍👟",["black-skinny","blue-baggy","beige","grey"]],["black","Schwarze Sneaker","🖤👟",["black-baggy","cargo","black-skinny"]],["retro","Retro Sneaker","👟✨",["blue-baggy","beige","grey"]],["high","High-Top Sneaker","🥾👟",["black-baggy","cargo","shorts"]],["running","Clean Running Sneaker","🏃👟",["grey","shorts","blue-baggy"]]];
-const EXERCISES=[
-["Goblet Squat","3×8–12","Knie kontrolliert führen, Rücken neutral."],["Liegestütze","3×6–12","Körper stabil halten und kontrolliert absenken."],["Rudern am Kabel/Band","3×8–12","Schulterblätter kontrolliert nach hinten bewegen."],["Ausfallschritte","2×8 je Seite","Langsam und stabil arbeiten."],["Latziehen","3×8–12","Nicht ruckartig ziehen; Bewegung kontrollieren."],["Schulterdrücken leicht","2×8–12","Nur mit sauberer Technik und passendem Gewicht."],["Plank","2×20–40 Sek.","Rumpf anspannen und ruhig atmen."]];
-
-S.profile=S.profile||{}; S.gymLevel=S.gymLevel||"Anfänger"; S.bench=S.bench||0;
-function fillSelect(id,data){const e=document.getElementById(id);if(!e)return;e.innerHTML=data.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join("");}
-function initExtras(){fillSelect("pants",PANTS);fillSelect("shirt",SHIRTS);fillSelect("shoe",SHOES);const p=S.profile||{};["pAge","pHeight","pWeight"].forEach(id=>{if(document.getElementById(id))document.getElementById(id).value=p[id.slice(1).toLowerCase()]||""});if(document.getElementById("pGender"))document.getElementById("pGender").value=p.gender||"";document.getElementById("gymLevel").value=S.gymLevel||"Anfänger";if(S.bench)document.getElementById("benchWeight").value=S.bench;updateLook();renderGym();profileTips();}
-function saveProfile(){S.profile={age:document.getElementById("pAge").value,height:document.getElementById("pHeight").value,weight:document.getElementById("pWeight").value,gender:document.getElementById("pGender").value};save();profileTips();toast("💾 Profil gespeichert");}
-function profileTips(){const p=S.profile||{};let tips=[];if(p.age&&+p.age<18)tips.push("🌱 Du bist noch im Wachstum: keine Crash-Diäten oder aggressiven Abnehmziele.");if(p.weight)tips.push("💪 Nutze dein Gewicht als persönliche Info, nicht als Bewertung. Fortschritt kann auch mehr Kraft, bessere Ausdauer und gute Gewohnheiten bedeuten.");if(p.height)tips.push("👕 Für Kleidung ist Körperform und Passform wichtiger als eine einzelne Zahl. Probier verschiedene Schnitte.");if(p.gender)tips.push("✨ Dein Profil beeinflusst hier vor allem Style-/Alltagstipps. Übungen sind nicht automatisch an ein Geschlecht gebunden.");document.getElementById("profileTips").innerHTML=tips.map(x=>`<div class="box">${x}</div>`).join("");}
-function updateLook(){const pa=PANTS.find(x=>x[0]===document.getElementById("pants")?.value)||PANTS[0],sh=SHIRTS.find(x=>x[0]===document.getElementById("shirt")?.value)||SHIRTS[0],so=SHOES.find(x=>x[0]===document.getElementById("shoe")?.value)||SHOES[0];document.getElementById("lookEmoji").textContent=sh[2]+pa[2]+so[2];document.getElementById("lookTitle").textContent=pa[3]==="street"?"Street Look":pa[3]==="smart"?"Smart Casual":pa[3]==="summer"?"Summer Look":"Clean Casual";document.getElementById("lookParts").innerHTML=[sh[1],pa[1],so[1]].map(x=>`<span class="tag">${x}</span>`).join("");const match=so[3].includes(pa[0]);document.getElementById("shoeTip").textContent=match?`👟 ${so[1]} passt sehr gut zu ${pa[1]}.`:`👟 ${so[1]} ist ein neutraler Kontrast zu ${pa[1]}.`;document.getElementById("fitTip").textContent=pa[0].includes("baggy")?"Baggy: oben etwas cleaner oder bewusst oversized kombinieren.":pa[0]==="black-skinny"?"Skinny: etwas mehr Volumen oben kann den Look ausbalancieren.":"Fit-Tipp: Schultern und Hosenlänge checken.";}
-function generateLook(){const p=PANTS[Math.floor(Math.random()*PANTS.length)],sh=SHIRTS[Math.floor(Math.random()*SHIRTS.length)],choices=SHOES.filter(x=>x[3].includes(p[0])),so=(choices.length?choices:SHOES)[Math.floor(Math.random()*(choices.length?choices.length:SHOES.length))];document.getElementById("pants").value=p[0];document.getElementById("shirt").value=sh[0];document.getElementById("shoe").value=so[0];updateLook();S.xp+=5;save();renderDash();toast("👕 Neuer Look +5 XP");}
-function saveBench(){const v=+document.getElementById("benchWeight").value||0;S.bench=v;S.xp+=5;save();renderGym();renderDash();toast("💪 Trainingsgewicht gespeichert");}
-function renderGym(){document.getElementById("exerciseList").innerHTML=EXERCISES.map(x=>`<div class="box exercise"><div><b>${x[0]}</b><br><small>${x[2]}</small></div><span class="tag">${x[1]}</span></div>`).join("");let tips=["🔥 5–10 Minuten aufwärmen.","📈 Wenn die Technik sauber bleibt, langsam steigern.","😴 Erholungstage gehören zum Training.","🤝 Bei neuen Übungen eine qualifizierte Person um Technik-Feedback bitten."];if(S.gymLevel==="Anfänger")tips.push("🌱 Als Anfänger zuerst einfache Bewegungen lernen und nicht bis zum völligen Versagen trainieren.");else tips.push("📊 Fortschritt über Wiederholungen, Technik und regelmäßiges Training beobachten.");if(S.bench)tips.unshift(`🏋️ Gespeichertes Bankdrück-Trainingsgewicht: ${S.bench} kg`);document.getElementById("gymTips").innerHTML=tips.map(x=>`<div class="box" style="margin-top:7px">${x}</div>`).join("");}
-
-function renderAll(){
-
-renderGoals();
-
-renderDash();
-
-renderTasks();
-
-renderArea();
-
-renderChallenges();
-
-shop();
-
-academy();
-
-renderQuiz();
-
-renderWeek();
-
-achievements();
-
-
-
-document.getElementById("water")
-.textContent=S.water;
-
-document.getElementById("move")
-.textContent=S.move;
-
-document.getElementById("learn")
-.textContent=S.learn;
-
-document.getElementById("tidy")
-.textContent=S.tidy;
-
-document.getElementById("time")
-.value=S.time;
-
-document.getElementById("difficulty")
-.value=S.diff;
-
-document.getElementById("budget")
-.value=S.budget;
-
-document.getElementById("budgetText")
-.textContent=S.budget+" €";
-
-}
-
-
-
-load();
-
-renderAll();
-
-initExtras();
-routine(
-document.querySelector(".tabs button"),
-"morning"
-);
-
+updateClock();
+updateStats();
 </script>
 
 </body>
